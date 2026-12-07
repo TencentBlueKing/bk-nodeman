@@ -409,10 +409,21 @@ setup_startup_scripts () {
     check_rc_file
     local rcfile=$RC_LOCAL_FILE
 
+    # Debian 机器固定使用 /etc/rc.local；默认可能没有该文件，需要手动创建、
+    # 赋予执行权限，并写入 #!/bin/sh 首行，否则开机时不会自动执行。
+    if [ "$OS_TYPE" == "debian" ]; then
+        rcfile="/etc/rc.local"
+        RC_LOCAL_FILE="$rcfile"
+        if [ ! -f "$rcfile" ]; then
+            echo "#!/bin/sh" > "$rcfile"
+        fi
+    fi
+
     if [ $OS_TYPE == "ubuntu" ]; then
         sed -i "\|\#\!/bin/bash|d" $rcfile
         sed -i "1i \#\!/bin/bash" $rcfile
     fi
+    
     chmod +x $rcfile
     # 先删后加，避免重复
     sed -i "\|${AGENT_SETUP_PATH}/bin/gsectl|d" $rcfile
