@@ -93,7 +93,12 @@ rem 备份
 :backup
     rem set filename_time=%date:~3,4%%date:~8,2%%date:~11,2%%time:~0,2%%time:~3,2%%time:~6,2%
     set WIN_backup_filename=%SWWIN_PLUGIN_NAME%-backup.zip
-    %s7zPath%\7z.exe a -tzip %SWWIN_GSE_HOME%\%WIN_backup_filename% %WIN_GSE_BINDIR% %WIN_GSE_ETCDIR%
+    del /F /Q "%SWWIN_GSE_HOME%\%WIN_backup_filename%.tmp*" 2>NUL
+    "%s7zPath%\7z.exe" a -tzip "%SWWIN_GSE_HOME%\%WIN_backup_filename%" "%WIN_GSE_BINDIR%" "%WIN_GSE_ETCDIR%"
+    if errorlevel 1 (
+        echo "backup failed: %WIN_backup_filename%" >>error.log 2>&1
+        del /F /Q "%SWWIN_GSE_HOME%\%WIN_backup_filename%.tmp*" 2>NUL
+    )
     rem move /Y %TMP%\%WIN_backup_filename% %SWWIN_GSE_HOME%\
 goto:del_old_files
 
