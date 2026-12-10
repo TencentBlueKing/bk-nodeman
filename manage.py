@@ -29,6 +29,26 @@ if __name__ == "__main__":
 
     os.environ.setdefault("DJANGO_SETTINGS_MODULE", "settings")
 
-    from django.core.management import execute_from_command_line
+    is_migrate_command = len(sys.argv) > 1 and sys.argv[1] == "migrate"
+
+    if is_migrate_command:
+        import django
+        from django.core.management import execute_from_command_line
+
+        django.setup()
+
+        try:
+            from apps.node_man.management.commands.smooth_migrate_node_man import Command
+
+            Command().handle(
+                dry_run=False,
+                skip_backup=False,
+                force_agent_config_fake=False,
+            )
+        except Exception as exc:
+            print(f"Failed to smooth migrate node_man before migrate: {exc}", file=sys.stderr)
+            raise
+    else:
+        from django.core.management import execute_from_command_line
 
     execute_from_command_line(sys.argv)
