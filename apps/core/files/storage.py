@@ -321,17 +321,19 @@ class CustomBKRepoStorage(BaseStorage, bkrepo.BKRepoStorage):
 
     @staticmethod
     def get_biz_set_id():
-        # TODO 临时使用返回1，后续需要根据业务场景进行修改
-        return 1
-        resp = CCApi.list_business_set(
-            {"no_request": True}, tenant_id="system" if settings.ENABLE_MULTI_TENANT_MODE else "default"
-        )
-        biz_sets = resp.get("info", [])
-        for biz_set in biz_sets:
-            bk_scope = biz_set.get("bk_scope", {})
-            if bk_scope.get("match_all") is True:
-                return biz_set.get("bk_biz_set_id")
-        return None
+        if settings.ENABLE_MULTI_TENANT_MODE:
+            return 1
+        else:
+            return settings.BLUEKING_BIZ_ID
+            # resp = CCApi.list_business_set(
+            #     {"no_request": True}, tenant_id="default"
+            # )
+            # biz_sets = resp.get("info", [])
+            # for biz_set in biz_sets:
+            #     bk_scope = biz_set.get("bk_scope", {})
+            #     if bk_scope.get("match_all") is True:
+            #         return biz_set.get("bk_biz_set_id")
+        # return None
 
 
 @deconstructible
