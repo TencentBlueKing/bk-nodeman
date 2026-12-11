@@ -657,12 +657,13 @@ class PluginStep(Step):
                     proc_name=proc_name,
                     host_values=batch_host_values,
                 )
-                return _query_proc_status_by_operate_proc_multi(
+                readable_proc_status_map = _query_proc_status_by_operate_proc_multi(
                     task_id=task_id,
                     gse_api_helper=gse_api_helper,
                     proc_name=proc_name,
                     query_groups=query_groups,
                 )
+                return readable_proc_status_map
             finally:
                 # 线程池内子线程各自持有 DB 连接，任务结束及时释放，避免连接堆积导致 MySQL 连接数超限
                 from django.db import connections
@@ -706,8 +707,6 @@ class PluginStep(Step):
             for future in futures:
                 agent_id__readable_proc_status_map.update(future.result())
 
-        logger.info(f"agent_id__readable_proc_status_map -> {agent_id__readable_proc_status_map}")
-
         for gse_version, _bk_host_id__host_map in gse_version__bk_host_id__host_map.items():
             gse_api_helper = get_gse_api_helper(gse_version)
             for bk_host_id, host_obj in _bk_host_id__host_map.items():
@@ -716,6 +715,15 @@ class PluginStep(Step):
                 proc_status: Optional[Dict[str, Any]] = agent_id__readable_proc_status_map.get(agent_id)
                 if not proc_status:
                     # 查询不到进程状态信息视为插件状态异常
+                    logger.warning(
+                        "check_and_skip: proc status not found, mark as ABNORMAL_PROC_STATUS, "
+                        f"subscription_id -> {self.subscription.id}, plugin_name -> {self.plugin_name}, "
+                        f"gse_version -> {gse_version}, bk_host_id -> {bk_host_id}, instance_id -> {instance_id}, "
+                        f"host.bk_agent_id -> {host_obj.bk_agent_id}, agent_id -> {agent_id}, "
+                        f"inner_ip -> {host_obj.inner_ip}, inner_ipv6 -> {host_obj.inner_ipv6}, "
+                        f"bk_cloud_id -> {host_obj.bk_cloud_id}, "
+                        f"status_map_keys -> {list(agent_id__readable_proc_status_map.keys())}"
+                    )
                     instance_actions[host_id__instance_id_map[bk_host_id]] = install_action
                     push_migrate_reason_func(
                         _instance_id=instance_id, migrate_type=backend_const.PluginMigrateType.ABNORMAL_PROC_STATUS
@@ -731,6 +739,12 @@ class PluginStep(Step):
 
                 if base_reason_info["status"] != constants.ProcStateType.RUNNING:
                     # 插件状态异常时进行重装
+                    logger.warning(
+                        "check_and_skip: proc status is not running, mark as ABNORMAL_PROC_STATUS, "
+                        f"subscription_id -> {self.subscription.id}, plugin_name -> {self.plugin_name}, "
+                        f"gse_version -> {gse_version}, bk_host_id -> {bk_host_id}, instance_id -> {instance_id}, "
+                        f"agent_id -> {agent_id}, proc_status -> {proc_status}, base_reason_info -> {base_reason_info}"
+                    )
                     instance_actions[host_id__instance_id_map[bk_host_id]] = install_action
                     push_migrate_reason_func(
                         _instance_id=instance_id,

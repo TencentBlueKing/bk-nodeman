@@ -269,8 +269,26 @@ def _parse_operate_proc_result_to_readable_status(
     result: typing.Dict[str, typing.Any],
 ) -> typing.Dict[str, typing.Dict[str, typing.Any]]:
     agent_id__readable_proc_status_map: typing.Dict[str, typing.Dict[str, typing.Any]] = {}
+    handling_results = []
+    non_zero_error_results = []
     for gse_proc_key, proc_operate_result in (result.get("data") or {}).items():
-        if not isinstance(proc_operate_result, dict) or not _is_valid_operate_proc_result(proc_operate_result):
+        if not isinstance(proc_operate_result, dict):
+            continue
+        if _is_operate_proc_result_handling(proc_operate_result):
+            handling_results.append(
+                {
+                    "gse_proc_key": gse_proc_key,
+                    "proc_operate_result": proc_operate_result,
+                }
+            )
+        elif isinstance(proc_operate_result.get("error_code"), int) and proc_operate_result["error_code"] != 0:
+            non_zero_error_results.append(
+                {
+                    "gse_proc_key": gse_proc_key,
+                    "proc_operate_result": proc_operate_result,
+                }
+            )
+        if not _is_valid_operate_proc_result(proc_operate_result):
             continue
         content = _parse_operate_proc_status_content(proc_operate_result.get("content"))
         if not content:
@@ -290,6 +308,18 @@ def _parse_operate_proc_result_to_readable_status(
             "is_auto": constants.AutoStateType.AUTO if isauto else constants.AutoStateType.UNAUTO,
             "name": proc_name,
         }
+    if handling_results:
+        logger.warning(
+            "skip handling gse proc operate results, "
+            f"proc_name -> {proc_name}, handling_result_count -> {len(handling_results)}, "
+            f"handling_results -> {handling_results}"
+        )
+    if non_zero_error_results:
+        logger.warning(
+            "got non-zero error gse proc operate results, "
+            f"proc_name -> {proc_name}, non_zero_error_result_count -> {len(non_zero_error_results)}, "
+            f"non_zero_error_results -> {non_zero_error_results}"
+        )
     return agent_id__readable_proc_status_map
 
 

@@ -15,10 +15,13 @@ import logging
 import time
 from collections import OrderedDict, defaultdict
 from copy import deepcopy
+from datetime import datetime
+from datetime import time as datetime_time
 from functools import wraps
 from typing import Any, Dict, List, Optional, Set, Union
 
 from django.db.models import Value
+from django.utils import timezone
 from django.utils.translation import ugettext as _
 
 from apps.backend.celery import app
@@ -43,6 +46,58 @@ from pipeline.parser import PipelineParser
 from pipeline.service import task_service
 
 logger = logging.getLogger("app")
+
+
+def _parse_hhmm(value: str) -> datetime_time:
+    """解析 HH:MM 格式时间"""
+    return datetime.strptime(value, "%H:%M").time()
+
+
+def is_biz_allowed_to_auto_trigger_subscription(bk_biz_id: int) -> bool:
+    """
+    判断业务当前是否允许自动触发订阅。
+
+    配置为空或业务不在配置中时不做时间限制。
+    配置格式:
+        {
+            "2": ["02:00-04:00", "22:00-23:30"],
+            "3": ["00:00-01:00"]
+        }
+    """
+    biz_time_ranges: Dict[str, List[str]] = models.GlobalSettings.get_config(
+        key=models.GlobalSettings.KeyEnum.SUBSCRIPTION_AUTO_TRIGGER_BIZ_TIME_RANGES.value,
+        default={},
+    )
+    if not biz_time_ranges or str(bk_biz_id) not in biz_time_ranges:
+        return True
+
+    configured_ranges: List[str] = biz_time_ranges[str(bk_biz_id)] or []
+    if not configured_ranges:
+        return True
+
+    now = timezone.localtime(timezone.now()).time()
+    for configured_range in configured_ranges:
+        try:
+            start_str, end_str = configured_range.split("-")
+            start = _parse_hhmm(start_str.strip())
+            end = _parse_hhmm(end_str.strip())
+        except (ValueError, AttributeError):
+            logger.warning(
+                "[subscription_auto_trigger] invalid time range for biz(%s): %s",
+                bk_biz_id,
+                configured_range,
+            )
+            continue
+
+        if start <= end:
+            if start <= now <= end:
+                return True
+        else:
+            # 跨天时间窗口，例如 22:00-02:00
+            if now >= start or now <= end:
+                return True
+
+    return False
 
 
 def mark_acts_tail_and_head(activities: List[ServiceActivity]) -> None:
@@ -945,6 +1000,15 @@ def update_subscription_instances_chunk(subscription_ids: List[int]):
             key=models.GlobalSettings.KeyEnum.DISABLED_SUBSCRIPTIONS.value, default=[]
         ):
             logger.info(f"[update_subscription_instances] {subscription.id} skipped for subscription disabled")
+            continue
+
+        if not is_biz_allowed_to_auto_trigger_subscription(subscription.bk_biz_id):
+            logger.info(
+                "[update_subscription_instances] skipped: subscription -> [%s] biz -> [%s] "
+                "not in allowed auto trigger time range",
+                subscription.id,
+                subscription.bk_biz_id,
+            )
             continue
 
         if tools.check_subscription_is_disabled(
