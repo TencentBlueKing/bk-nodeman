@@ -68,7 +68,7 @@ FROM base-app AS ieod-app
 
 RUN set -ex && \
     rm -rf bkoauth && \
-    pip install --upgrade pip==23.3.2 setuptools==65.5.0 wheel==0.43.0 setuptools_rust==0.24.0 && \
+    pip install --upgrade pip==21.3.1 setuptools==59.6.0 wheel==0.37.1 setuptools_rust==1.1.2 && \
     pip install --no-cache-dir --no-build-isolation python-crontab==2.6.0 && \
     pip install --no-cache-dir --no-build-isolation bkoauth==0.0.22
 
