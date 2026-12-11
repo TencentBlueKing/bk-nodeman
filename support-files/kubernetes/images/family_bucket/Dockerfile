@@ -68,8 +68,9 @@ FROM base-app AS ieod-app
 
 RUN set -ex && \
     rm -rf bkoauth && \
-    pip install --no-cache-dir python-crontab==2.6.0 && \
-    pip install --no-cache-dir bkoauth==0.0.22
+    pip install --upgrade pip==23.3.2 setuptools==65.5.0 wheel==0.43.0 setuptools_rust==0.24.0 && \
+    pip install --no-cache-dir --no-build-isolation python-crontab==2.6.0 && \
+    pip install --no-cache-dir --no-build-isolation bkoauth==0.0.22
 
 # 移除 upstreams 检查
 RUN set -ex && sed -i '/check_polices_\${node_type}_to_upstream/s/^/#/' script_tools/setup_agent.sh
