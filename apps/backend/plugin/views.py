@@ -488,7 +488,7 @@ class PluginViewSet(APIViewSet, mixins.RetrieveModelMixin, mixins.ListModelMixin
                     path=template.file_path,
                     is_release_version=template.is_release_version,
                     creator=template.creator,
-                    content=base64.b64encode(template.content),
+                    content=base64.b64encode((template.content or "").encode("utf-8")).decode("utf-8"),
                     source_app_code=template.source_app_code,
                 )
             )
@@ -521,9 +521,10 @@ class PluginViewSet(APIViewSet, mixins.RetrieveModelMixin, mixins.ListModelMixin
         result = []
 
         for instance in plugin_instances:
-            base64_content = base64.b64encode(instance.content)
+            content_bytes = (instance.content or "").encode("utf-8")
+            base64_content = base64.b64encode(content_bytes).decode("utf-8")
             md5_client = hashlib.md5()
-            md5_client.update(instance.content)
+            md5_client.update(content_bytes)
             md5 = md5_client.hexdigest()
 
             result.append(

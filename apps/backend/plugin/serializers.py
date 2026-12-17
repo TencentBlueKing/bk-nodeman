@@ -176,7 +176,7 @@ class PluginConfigTemplateInfoSerializer(GatewaySerializer, PlatformSerializer):
 
     plugin_name = serializers.CharField(max_length=32, required=False)
     plugin_version = serializers.CharField(max_length=128, required=False)
-    name = serializers.CharField(max_length=32, required=False)
+    name = serializers.CharField(max_length=128, required=False)
     version = serializers.CharField(max_length=32, required=False)
     id = serializers.IntegerField(required=False)
 
@@ -193,7 +193,7 @@ class PluginConfigInstanceInfoSerializer(GatewaySerializer, PlatformSerializer):
 
     plugin_name = serializers.CharField(max_length=32, required=False)
     plugin_version = serializers.CharField(max_length=128, required=False)
-    name = serializers.CharField(max_length=32, required=False)
+    name = serializers.CharField(max_length=128, required=False)
     version = serializers.CharField(max_length=32, required=False)
     id = serializers.IntegerField(required=False)
 
