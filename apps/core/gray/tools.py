@@ -52,19 +52,7 @@ class GrayTools:
         """
         :return 返回当前主机应使用的 GSE VERSION
         """
-        if is_install_other_agent:
-            # 注入AP ID 优先使用注入AP 的GSE 版本
-            gse_version: str = self.ap_id_obj_map[ap_id].gse_version
-        elif self.is_gse2_gray(bk_biz_id):
-            # 业务整体处于 2.0 灰度
-            gse_version: str = GseVersion.V2.value
-        elif ap_id == node_man_constants.DEFAULT_AP_ID:
-            # 业务不处于整体灰度中，并且关联默认接入点，视为灰度范围之外
-            gse_version: str = GseVersion.V1.value
-        else:
-            # 具有明确的接入点
-            gse_version: str = self.ap_id_obj_map[ap_id].gse_version
-        return gse_version
+        return GseVersion.V2.value
 
     def inject_meta_to_instances(
         self, instances: typing.Dict[str, typing.Dict[str, typing.Union[typing.Dict, typing.Any]]]

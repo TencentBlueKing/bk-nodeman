@@ -46,6 +46,7 @@ from apps.prometheus.helper import SetupObserve
 from apps.utils import cache, time_handler, translation
 from apps.utils.exc import ExceptionHandler
 from apps.utils.local import get_tenant_id, set_tenant_id
+from env.constants import GseVersion
 from pipeline.core.flow import Service
 
 logger = logging.getLogger("celery")
@@ -465,7 +466,7 @@ class BaseService(Service, LogMixin, DBHelperMixin, PollingTimeoutMixin):
             host_id__sub_inst_id_map=host_id__sub_inst_id_map,
             sub_inst_id__sub_inst_obj_map=sub_inst_id__sub_inst_obj_map,
             ap_id_obj_map=ap_id_obj_map,
-            gse_api_helper=get_gse_api_helper(gse_version=cls.get_meta(data).get("GSE_VERSION")),
+            gse_api_helper=get_gse_api_helper(gse_version=GseVersion.V2.value),
             subscription=subscription,
             subscription_step=subscription_step,
             subscription_instances=subscription_instances,
