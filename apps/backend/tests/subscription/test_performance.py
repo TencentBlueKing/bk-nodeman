@@ -59,7 +59,7 @@ mocked_instance = {
             "work_path": "/data/bkee",
             "reload_cmd": "",
             "auto_start": False,
-            "bk_supplier_account": "0",
+
             "metadata": {"label": {"bk_biz_id": "2"}},
             "restart_cmd": "",
         }
@@ -95,7 +95,7 @@ mocked_instance = {
         "bk_os_type": "1",
         "bk_mac": "52:54:00:0a:ac:26",
         "bk_bak_operator": "",
-        "bk_supplier_account": "0",
+
         "bk_state_name": "CN",
         "bk_cpu_module": "Intel(R) Xeon(R) Gold 61xx CPU",
     },
@@ -107,7 +107,7 @@ mocked_instance = {
         "bk_host_id": 1,
         "last_time": "2019-07-09T13:06:54.207+08:00",
         "create_time": "2019-07-09T13:06:54.207+08:00",
-        "bk_supplier_account": "0",
+
         "service_template_id": 9,
         "modifier": "cc_system",
         "id": 5,

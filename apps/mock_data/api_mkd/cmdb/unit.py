@@ -19,7 +19,6 @@ CMDB_HOST_INFO = {
     "bk_host_id": host.DEFAULT_HOST_ID,
     "bk_agent_id": "",
     "bk_host_name": "",
-    "bk_supplier_account": "0",
     "bk_cloud_id": constants.DEFAULT_CLOUD,
     "bk_addressing": constants.CmdbAddressingType.STATIC.value,
     "bk_host_innerip": host.DEFAULT_IP,
@@ -50,7 +49,6 @@ CMDB_HOST_BIZ_RELATION = {
     "bk_biz_id": utils.DEFAULT_BK_BIZ_ID,
     "bk_module_id": random.randint(1, 100),
     "bk_set_id": random.randint(1, 100),
-    "bk_supplier_account": constants.DEFAULT_SUPPLIER_ID,
 }
 
 LIST_HOSTS_WITHOUT_BIZ_DATA = {"count": 1, "info": [CMDB_HOST_INFO]}

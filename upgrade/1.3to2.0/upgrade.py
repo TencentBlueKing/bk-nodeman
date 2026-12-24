@@ -69,7 +69,6 @@ def get_biz_bk_host_id(bk_biz_id, hosts):
             "bk_app_secret": APP_SECRET,
             "bk_username": "admin",
             "bk_biz_id": bk_biz_id,
-            "bk_supplier_account": "0",
             "page": {"start": start, "limit": 500, "sort": "bk_host_id"},
             "host_property_filter": {
                 "condition": "AND",

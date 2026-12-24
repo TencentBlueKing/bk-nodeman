@@ -51,7 +51,6 @@ class SDKClient(object):
         self.bk_api_ver = bk_api_ver
         self.backend = backend or settings.BK_BACKEND_CONFIG
         self.username = "admin"
-        self.bk_supplier_account = settings.DEFAULT_SUPPLIER_ACCOUNT
 
     def __getattr__(self, item):
         if not self.mod_name:
@@ -61,7 +60,6 @@ class SDKClient(object):
             #    client.xx.yyy will always come to the "else" block (in "ret" which is a new SDKClient instance)
             ret = SDKClient(self.bk_api_ver, self.backend)
             ret.mod_name = item
-            ret.set_bk_supplier_account(self.bk_supplier_account)
             ret.setup_modules()
             if callable(ret.sdk_mod):
                 return ret.sdk_mod
@@ -74,9 +72,6 @@ class SDKClient(object):
         else:
             ret = self
         return ret
-
-    def set_bk_supplier_account(self, bk_supplier_account):
-        self.bk_supplier_account = bk_supplier_account
 
     def setup_modules(self):
         self.sdk_mod = getattr(self.sdk_client, self.mod_name, None)
@@ -99,10 +94,8 @@ class SDKClient(object):
                 _client = self.sdk_package.client.ComponentClient(
                     app_code=settings.APP_ID, app_secret=settings.APP_TOKEN, common_args={"bk_username": self.username}
                 )
-                _client.common_args["bk_supplier_account"] = self.bk_supplier_account
             else:
                 _client = self._get_client()
-                _client.common_args["bk_supplier_account"] = self.bk_supplier_account
 
             if self.bk_api_ver:
                 _client.set_bk_api_ver(self.bk_api_ver)

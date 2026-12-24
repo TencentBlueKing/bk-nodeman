@@ -59,7 +59,6 @@ AGENT_INSTANCE_HOST_INFO = {
     "bk_biz_name": utils.DEFAULT_BK_BIZ_NAME,
     "bk_cloud_id": constants.DEFAULT_CLOUD,
     "bk_cloud_name": str(constants.DEFAULT_CLOUD_NAME),
-    "bk_supplier_account": constants.DEFAULT_SUPPLIER_ID,
     "peer_exchange_switch_for_agent": 0,
     "data_path": "/tmp",
 }
@@ -250,7 +249,6 @@ class AgentTestObjFactory:
                 "object_type": models.Subscription.ObjectType.HOST,
                 "nodes": [
                     {
-                        "bk_supplier_account": constants.DEFAULT_SUPPLIER_ID,
                         "bk_cloud_id": instance_host_info["bk_cloud_id"],
                         "ip": instance_host_info["bk_host_innerip"],
                         "instance_info": instance_host_info,

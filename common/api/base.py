@@ -47,7 +47,6 @@ API_AUTH_KEYS = [
     "app_secret",
     "bkdata_authentication_method",
     "appenv",
-    "bk_supplier_account",
 ]
 
 

@@ -71,7 +71,7 @@ tasks:
                 "bk_province_name": None,
                 "bk_host_innerip_v6": "",
                 "bk_host_outerip_v6": "",
-                "bk_supplier_account": "tencent",
+
             },
             "scope": [
                 {"ip": None, "bk_obj_id": "module", "bk_inst_id": 2000027189},
@@ -110,7 +110,7 @@ tasks:
                     "face_stop_cmd": "",
                     "bk_process_name": "redis",
                     "bk_start_check_secs": None,
-                    "bk_supplier_account": "tencent",
+
                     "service_instance_id": 2000026335,
                     "bk_start_param_regex": "127.0.0.1:30000",
                 }
@@ -129,7 +129,7 @@ tasks:
                 "bk_host_id": 2000059046,
                 "create_time": "2022-11-18T07:04:38.394Z",
                 "bk_module_id": 2000027189,
-                "bk_supplier_account": "tencent",
+
                 "service_template_id": 0,
             },
         }

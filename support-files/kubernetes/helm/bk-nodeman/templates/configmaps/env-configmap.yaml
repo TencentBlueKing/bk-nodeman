@@ -32,7 +32,6 @@ data:
   CACHE_ENABLE_PREHEAT: "{{ .Values.config.cacheEnablePreheat }}"
 
   BK_CMDB_RESOURCE_POOL_BIZ_ID: "{{ .Values.config.bkCmdbResourcePoolBizId }}"
-  DEFAULT_SUPPLIER_ACCOUNT: "{{ .Values.config.defaultSupplierAccount }}"
 
   JOB_VERSION: "{{ .Values.config.jobVersion }}"
   BLUEKING_BIZ_ID: "{{ .Values.config.bluekingBizId }}"

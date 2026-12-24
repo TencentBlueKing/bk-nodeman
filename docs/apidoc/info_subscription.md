@@ -222,7 +222,6 @@
 
 | 字段                  | 类型     | 必选  | 描述                      |
 | ------------------- | ------ | --- | ----------------------- |
-| bk_supplier_account | int    | 否   | 开发商ID                   |
 | bk_cloud_id         | int    | 否   | 管控区域ID                   |
 | ip                  | string | 否   | 主机IP地址                  |
 | bk_host_id          | int    | 否   | 主机ID                    |
@@ -261,7 +260,6 @@ instance_info
 | bk_host_innerip                | string | 否   | 主机内网IP地址                                                |
 | bk_host_outerip                | string | 否   | 主机外网IP地址                                                |
 | install_channel_id             | int    | 否   | 安装通道ID                                                  |
-| bk_supplier_account            | int    | 否   | 服务商ID                                                   |
 | peer_exchange_switch_for_agent | int    | 否   | 加速设置，默认是关闭                                              |
 | data_path                      | string | 否   | 数据文件路径                                                  |
 | enable_compression             | bool   | 否   | 数据压缩开关，默认是关闭                                              |
