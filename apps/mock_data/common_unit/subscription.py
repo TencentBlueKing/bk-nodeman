@@ -42,7 +42,6 @@ INSTANCE_INFO = {
         "bk_bak_operator": utils.DEFAULT_USERNAME,
         "bk_host_innerip": utils.DEFAULT_IP,
         "bk_host_outerip": utils.DEFAULT_IP,
-        "bk_supplier_account": "0",
     },
     "process": {},
 }

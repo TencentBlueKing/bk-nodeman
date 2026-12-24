@@ -2394,7 +2394,6 @@ class SubscriptionInstanceRecord(models.Model):
                     "bk_host_innerip_v6",
                     "bk_host_innerip",
                     "bk_cloud_id",
-                    "bk_supplier_account",
                     "bk_host_name",
                     "bk_host_id",
                     "bk_biz_id",

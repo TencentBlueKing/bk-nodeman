@@ -205,7 +205,6 @@ class CmdbAddDelayTestCase(RegisterHostTestCase):
             {
                 "bk_biz_id": host_obj.bk_biz_id,
                 "bk_module_id": random.randint(100, 200),
-                "bk_supplier_account": "0",
                 "bk_host_id": host_obj.bk_host_id,
                 "bk_set_id": random.randint(100, 200),
             }
@@ -293,7 +292,6 @@ class ExistInOtherBiz(RegisterHostTestCase):
             {
                 "bk_biz_id": random.randint(100, 200),
                 "bk_module_id": random.randint(100, 200),
-                "bk_supplier_account": "0",
                 "bk_host_id": host_obj.bk_host_id,
                 "bk_set_id": random.randint(100, 200),
             }

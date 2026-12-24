@@ -813,7 +813,7 @@ def host_search_return_value(*args, **kwargs):
             "bk_sla": "1",
             "import_from": "1",
             "bk_province_name": "广东",
-            "bk_supplier_account": "0",
+
             "bk_state_name": "CN",
             "bk_outer_mac": "",
             "operator": "admin",
@@ -1098,7 +1098,7 @@ class MockClient(object):
                             "bk_os_type": "1",
                             "bk_mac": "",
                             "bk_bak_operator": None,
-                            "bk_supplier_account": "2",
+
                             "bk_sn": "",
                             "bk_cpu_module": "",
                         }

@@ -57,7 +57,6 @@
                             "bk_host_name": "",
                             "bk_cloud_name": "直连区域",
                             "bk_host_innerip": "127.0.0.1",
-                            "bk_supplier_account": "0"
                         },
                         "service": {
 
@@ -138,7 +137,6 @@
                                                             "bk_bak_operator": "admin",
                                                             "bk_host_innerip": "127.0.0.1",
                                                             "bk_host_outerip": "",
-                                                            "bk_supplier_account": "0"
                                                         },
                                                         "scope": [
                                                             {
@@ -293,7 +291,6 @@
 | bk_host_innerip_v6  | string | 否                                 | 主机IPV6内网地址 |
 | bk_host_innerip     | string | 否                                 | 主机IPV4内网地址 |
 | bk_cloud_id         | int    | 否                                 | 管控区域ID      |
-| bk_supplier_account | int    | 否                                 | 服务商ID      |
 | bk_host_name        | string | 否                                 | 主机名        |
 | bk_host_id          | int    | 否                                 | 主机ID       |
 | bk_biz_name         | string | 否                                 | 业务名称       |

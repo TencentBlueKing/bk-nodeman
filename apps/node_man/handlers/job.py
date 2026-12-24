@@ -424,7 +424,6 @@ class JobHandler(APIModel):
                     "bk_cloud_id": host["bk_cloud_id"],
                     "bk_cloud_name": str(cloud_info.get(host["bk_cloud_id"], {}).get("bk_cloud_name")),
                     "bk_addressing": host["bk_addressing"],
-                    "bk_supplier_account": settings.DEFAULT_SUPPLIER_ACCOUNT,
                     "host_node_type": host_node_type,
                     "os_type": host["os_type"],
                     "auth_type": host.get("auth_type", constants.AuthType.PASSWORD),
@@ -454,7 +453,6 @@ class JobHandler(APIModel):
             # 写入节点变量
             subscription_nodes.append(
                 {
-                    "bk_supplier_account": settings.DEFAULT_SUPPLIER_ACCOUNT,
                     "bk_cloud_id": host["bk_cloud_id"],
                     "ip": host.get("inner_ip", "") or host.get("inner_ipv6", ""),
                     "instance_info": instance_info,
@@ -654,7 +652,6 @@ class JobHandler(APIModel):
         2.新装，替换：
         [
             {
-                "bk_supplier_account": "0",
                 "bk_cloud_id": 0,
                 "ip": "127.0.0.1",
                 "instance_info": {
@@ -666,7 +663,6 @@ class JobHandler(APIModel):
                     "bk_biz_name": "蓝鲸",
                     "bk_cloud_id": 0,
                     "bk_cloud_name": "default area",
-                    "bk_supplier_account": "0",
                     "auth_type": "PASSWORD",
                     "account": "root",
                     "port": 22,

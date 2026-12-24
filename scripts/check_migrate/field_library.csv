@@ -25,7 +25,6 @@ begin_at,开始时间,"begin_time,start_time,start_at"
 bk_biz_id,业务ID,biz_id
 bk_cloud_id,云区域ID,"cc_plat_id,cc_id"
 bk_data_id,数据源ID,
-bk_supplier_id,服务商ID,bk_supplier_account
 bk_token,登录凭证,
 callback_data,回调数据,
 category,类别,classification

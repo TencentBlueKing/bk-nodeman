@@ -38,7 +38,6 @@ class DebugPluginTestCase(utils.PluginTestObjFactory, CustomAPITestCase):
                 "modifier": "admin",
                 "create_time": "2022-12-15T09:57:56.764Z",
                 "last_time": "2022-12-15T09:57:56.764Z",
-                "bk_supplier_account": "0",
             }
         ]
 

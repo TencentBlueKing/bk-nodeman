@@ -760,7 +760,6 @@ class CmdbClient(object):
                         "modifier": "admin",
                         "create_time": "2019-06-28T16:50:00.422+08:00",
                         "last_time": "2019-06-28T16:50:00.422+08:00",
-                        "bk_supplier_account": "0",
                         "service_category_id": 10,
                         "process_instances": [
                             {
@@ -776,7 +775,6 @@ class CmdbClient(object):
                                     "create_time": "2019-07-09T13:06:54.32+08:00",
                                     "bk_biz_id": 2,
                                     "protocol": "1",
-                                    "bk_supplier_account": "0",
                                     "bk_start_param_regex": ":6379",
                                 },
                                 "relation": {
@@ -785,7 +783,6 @@ class CmdbClient(object):
                                     "service_instance_id": 8,
                                     "process_template_id": 26,
                                     "bk_host_id": 2,
-                                    "bk_supplier_account": "0",
                                 },
                             },
                             {
@@ -801,7 +798,6 @@ class CmdbClient(object):
                                     "create_time": "2019-07-09T13:06:54.324+08:00",
                                     "bk_biz_id": 2,
                                     "protocol": "1",
-                                    "bk_supplier_account": "0",
                                     "bk_start_param_regex": "sentinel",
                                 },
                                 "relation": {
@@ -810,7 +806,6 @@ class CmdbClient(object):
                                     "service_instance_id": 8,
                                     "process_template_id": 27,
                                     "bk_host_id": 2,
-                                    "bk_supplier_account": "0",
                                 },
                             },
                         ],
@@ -826,7 +821,6 @@ class CmdbClient(object):
                         "modifier": "admin",
                         "create_time": "2019-06-29T16:32:36.796+08:00",
                         "last_time": "2019-06-29T16:32:36.796+08:00",
-                        "bk_supplier_account": "0",
                         "service_category_id": 10,
                         "process_instances": [
                             {
@@ -842,7 +836,6 @@ class CmdbClient(object):
                                     "create_time": "2019-07-09T13:06:54.332+08:00",
                                     "bk_biz_id": 2,
                                     "protocol": "1",
-                                    "bk_supplier_account": "0",
                                     "bk_start_param_regex": ":6379",
                                 },
                                 "relation": {
@@ -851,7 +844,6 @@ class CmdbClient(object):
                                     "service_instance_id": 9,
                                     "process_template_id": 26,
                                     "bk_host_id": 3,
-                                    "bk_supplier_account": "0",
                                 },
                             },
                             {
@@ -867,7 +859,6 @@ class CmdbClient(object):
                                     "create_time": "2019-07-09T13:06:54.336+08:00",
                                     "bk_biz_id": 2,
                                     "protocol": "1",
-                                    "bk_supplier_account": "0",
                                     "bk_start_param_regex": "sentinel",
                                 },
                                 "relation": {
@@ -876,7 +867,6 @@ class CmdbClient(object):
                                     "service_instance_id": 9,
                                     "process_template_id": 27,
                                     "bk_host_id": 3,
-                                    "bk_supplier_account": "0",
                                 },
                             },
                         ],
@@ -892,7 +882,6 @@ class CmdbClient(object):
                         "modifier": "cc_system",
                         "create_time": "2019-07-09T13:06:54.013+08:00",
                         "last_time": "2019-07-09T13:06:54.013+08:00",
-                        "bk_supplier_account": "0",
                         "service_category_id": 10,
                         "process_instances": [
                             {
@@ -908,7 +897,6 @@ class CmdbClient(object):
                                     "create_time": "2019-07-09T13:06:54.019+08:00",
                                     "bk_biz_id": 2,
                                     "protocol": "1",
-                                    "bk_supplier_account": "0",
                                 },
                                 "relation": {
                                     "metadata": {"label": {"bk_biz_id": "2"}},
@@ -916,7 +904,6 @@ class CmdbClient(object):
                                     "service_instance_id": 1,
                                     "process_template_id": 11,
                                     "bk_host_id": 1,
-                                    "bk_supplier_account": "0",
                                 },
                             },
                             {
@@ -932,7 +919,6 @@ class CmdbClient(object):
                                     "create_time": "2019-07-09T13:06:54.024+08:00",
                                     "bk_biz_id": 2,
                                     "protocol": "",
-                                    "bk_supplier_account": "0",
                                     "bk_start_param_regex": "mysqld_safe",
                                 },
                                 "relation": {
@@ -941,7 +927,6 @@ class CmdbClient(object):
                                     "service_instance_id": 1,
                                     "process_template_id": 12,
                                     "bk_host_id": 1,
-                                    "bk_supplier_account": "0",
                                 },
                             },
                         ],
@@ -957,7 +942,6 @@ class CmdbClient(object):
                         "modifier": "cc_system",
                         "create_time": "2019-07-09T13:06:54.075+08:00",
                         "last_time": "2019-07-09T13:06:54.075+08:00",
-                        "bk_supplier_account": "0",
                         "service_category_id": 10,
                         "process_instances": [
                             {
@@ -987,7 +971,6 @@ class CmdbClient(object):
                                     "timeout": 0,
                                     "protocol": "1",
                                     "description": "",
-                                    "bk_supplier_account": "0",
                                 },
                                 "relation": {
                                     "metadata": {"label": {"bk_biz_id": "2"}},
@@ -995,7 +978,6 @@ class CmdbClient(object):
                                     "service_instance_id": 2,
                                     "process_template_id": 14,
                                     "bk_host_id": 1,
-                                    "bk_supplier_account": "0",
                                 },
                             }
                         ],
@@ -1011,7 +993,6 @@ class CmdbClient(object):
                         "modifier": "cc_system",
                         "create_time": "2019-07-09T13:06:54.148+08:00",
                         "last_time": "2019-07-09T13:06:54.148+08:00",
-                        "bk_supplier_account": "0",
                         "service_category_id": 10,
                         "process_instances": [
                             {
@@ -1041,7 +1022,6 @@ class CmdbClient(object):
                                     "timeout": 0,
                                     "protocol": "1",
                                     "description": "",
-                                    "bk_supplier_account": "0",
                                 },
                                 "relation": {
                                     "metadata": {"label": {"bk_biz_id": "2"}},
@@ -1049,7 +1029,6 @@ class CmdbClient(object):
                                     "service_instance_id": 3,
                                     "process_template_id": 20,
                                     "bk_host_id": 3,
-                                    "bk_supplier_account": "0",
                                 },
                             }
                         ],
@@ -1065,7 +1044,6 @@ class CmdbClient(object):
                         "modifier": "cc_system",
                         "create_time": "2019-07-09T13:06:54.179+08:00",
                         "last_time": "2019-07-09T13:06:54.179+08:00",
-                        "bk_supplier_account": "0",
                         "service_category_id": 10,
                         "process_instances": [
                             {
@@ -1095,7 +1073,6 @@ class CmdbClient(object):
                                     "timeout": 0,
                                     "protocol": "1",
                                     "description": "",
-                                    "bk_supplier_account": "0",
                                 },
                                 "relation": {
                                     "metadata": {"label": {"bk_biz_id": "2"}},
@@ -1103,7 +1080,6 @@ class CmdbClient(object):
                                     "service_instance_id": 4,
                                     "process_template_id": 21,
                                     "bk_host_id": 3,
-                                    "bk_supplier_account": "0",
                                 },
                             }
                         ],
@@ -1119,7 +1095,6 @@ class CmdbClient(object):
                         "modifier": "cc_system",
                         "create_time": "2019-07-09T13:06:54.207+08:00",
                         "last_time": "2019-07-09T13:06:54.207+08:00",
-                        "bk_supplier_account": "0",
                         "service_category_id": 10,
                         "process_instances": [
                             {
@@ -1149,7 +1124,6 @@ class CmdbClient(object):
                                     "timeout": 0,
                                     "protocol": "1",
                                     "description": "",
-                                    "bk_supplier_account": "0",
                                 },
                                 "relation": {
                                     "metadata": {"label": {"bk_biz_id": "2"}},
@@ -1157,7 +1131,6 @@ class CmdbClient(object):
                                     "service_instance_id": 5,
                                     "process_template_id": 22,
                                     "bk_host_id": 1,
-                                    "bk_supplier_account": "0",
                                 },
                             }
                         ],
@@ -1173,7 +1146,6 @@ class CmdbClient(object):
                         "modifier": "cc_system",
                         "create_time": "2019-07-09T13:06:54.234+08:00",
                         "last_time": "2019-07-09T13:06:54.234+08:00",
-                        "bk_supplier_account": "0",
                         "service_category_id": 10,
                         "process_instances": [
                             {
@@ -1189,7 +1161,6 @@ class CmdbClient(object):
                                     "create_time": "2019-07-09T13:06:54.236+08:00",
                                     "bk_biz_id": 2,
                                     "protocol": "1",
-                                    "bk_supplier_account": "0",
                                 },
                                 "relation": {
                                     "metadata": {"label": {"bk_biz_id": "2"}},
@@ -1197,7 +1168,6 @@ class CmdbClient(object):
                                     "service_instance_id": 6,
                                     "process_template_id": 23,
                                     "bk_host_id": 1,
-                                    "bk_supplier_account": "0",
                                 },
                             }
                         ],
@@ -1213,7 +1183,6 @@ class CmdbClient(object):
                         "modifier": "cc_system",
                         "create_time": "2019-07-09T13:06:54.297+08:00",
                         "last_time": "2019-07-09T13:06:54.297+08:00",
-                        "bk_supplier_account": "0",
                         "service_category_id": 10,
                         "process_instances": [
                             {
@@ -1229,7 +1198,6 @@ class CmdbClient(object):
                                     "create_time": "2019-07-09T13:06:54.308+08:00",
                                     "bk_biz_id": 2,
                                     "protocol": "1",
-                                    "bk_supplier_account": "0",
                                     "bk_start_param_regex": ":6379",
                                 },
                                 "relation": {
@@ -1238,7 +1206,6 @@ class CmdbClient(object):
                                     "service_instance_id": 7,
                                     "process_template_id": 26,
                                     "bk_host_id": 1,
-                                    "bk_supplier_account": "0",
                                 },
                             },
                             {
@@ -1254,7 +1221,6 @@ class CmdbClient(object):
                                     "create_time": "2019-07-09T13:06:54.312+08:00",
                                     "bk_biz_id": 2,
                                     "protocol": "1",
-                                    "bk_supplier_account": "0",
                                     "bk_start_param_regex": "sentinel",
                                 },
                                 "relation": {
@@ -1263,7 +1229,6 @@ class CmdbClient(object):
                                     "service_instance_id": 7,
                                     "process_template_id": 27,
                                     "bk_host_id": 1,
-                                    "bk_supplier_account": "0",
                                 },
                             },
                         ],
@@ -1279,7 +1244,6 @@ class CmdbClient(object):
                         "modifier": "cc_system",
                         "create_time": "2019-07-09T13:06:54.317+08:00",
                         "last_time": "2019-07-09T13:06:54.317+08:00",
-                        "bk_supplier_account": "0",
                         "service_category_id": 10,
                         "process_instances": [
                             {
@@ -1295,7 +1259,6 @@ class CmdbClient(object):
                                     "create_time": "2019-07-09T13:06:54.32+08:00",
                                     "bk_biz_id": 2,
                                     "protocol": "1",
-                                    "bk_supplier_account": "0",
                                     "bk_start_param_regex": ":6379",
                                 },
                                 "relation": {
@@ -1304,7 +1267,6 @@ class CmdbClient(object):
                                     "service_instance_id": 8,
                                     "process_template_id": 26,
                                     "bk_host_id": 2,
-                                    "bk_supplier_account": "0",
                                 },
                             },
                             {
@@ -1320,7 +1282,6 @@ class CmdbClient(object):
                                     "create_time": "2019-07-09T13:06:54.324+08:00",
                                     "bk_biz_id": 2,
                                     "protocol": "1",
-                                    "bk_supplier_account": "0",
                                     "bk_start_param_regex": "sentinel",
                                 },
                                 "relation": {
@@ -1329,7 +1290,6 @@ class CmdbClient(object):
                                     "service_instance_id": 8,
                                     "process_template_id": 27,
                                     "bk_host_id": 2,
-                                    "bk_supplier_account": "0",
                                 },
                             },
                         ],
@@ -1345,7 +1305,6 @@ class CmdbClient(object):
                         "modifier": "cc_system",
                         "create_time": "2019-07-09T13:06:54.329+08:00",
                         "last_time": "2019-07-09T13:06:54.329+08:00",
-                        "bk_supplier_account": "0",
                         "service_category_id": 10,
                         "process_instances": [
                             {
@@ -1361,7 +1320,6 @@ class CmdbClient(object):
                                     "create_time": "2019-07-09T13:06:54.332+08:00",
                                     "bk_biz_id": 2,
                                     "protocol": "1",
-                                    "bk_supplier_account": "0",
                                     "bk_start_param_regex": ":6379",
                                 },
                                 "relation": {
@@ -1370,7 +1328,6 @@ class CmdbClient(object):
                                     "service_instance_id": 9,
                                     "process_template_id": 26,
                                     "bk_host_id": 3,
-                                    "bk_supplier_account": "0",
                                 },
                             },
                             {
@@ -1386,7 +1343,6 @@ class CmdbClient(object):
                                     "create_time": "2019-07-09T13:06:54.336+08:00",
                                     "bk_biz_id": 2,
                                     "protocol": "1",
-                                    "bk_supplier_account": "0",
                                     "bk_start_param_regex": "sentinel",
                                 },
                                 "relation": {
@@ -1395,7 +1351,6 @@ class CmdbClient(object):
                                     "service_instance_id": 9,
                                     "process_template_id": 27,
                                     "bk_host_id": 3,
-                                    "bk_supplier_account": "0",
                                 },
                             },
                         ],
@@ -1411,7 +1366,6 @@ class CmdbClient(object):
                         "modifier": "cc_system",
                         "create_time": "2019-07-09T13:06:54.384+08:00",
                         "last_time": "2019-07-09T13:06:54.384+08:00",
-                        "bk_supplier_account": "0",
                         "service_category_id": 10,
                         "process_instances": [
                             {
@@ -1427,7 +1381,6 @@ class CmdbClient(object):
                                     "create_time": "2019-07-09T13:06:54.387+08:00",
                                     "bk_biz_id": 2,
                                     "protocol": "1",
-                                    "bk_supplier_account": "0",
                                     "bk_start_param_regex": ":6379",
                                 },
                                 "relation": {
@@ -1436,7 +1389,6 @@ class CmdbClient(object):
                                     "service_instance_id": 10,
                                     "process_template_id": 29,
                                     "bk_host_id": 1,
-                                    "bk_supplier_account": "0",
                                 },
                             }
                         ],
@@ -1452,7 +1404,6 @@ class CmdbClient(object):
                         "modifier": "cc_system",
                         "create_time": "2019-07-09T13:06:54.414+08:00",
                         "last_time": "2019-07-09T13:06:54.414+08:00",
-                        "bk_supplier_account": "0",
                         "service_category_id": 10,
                         "process_instances": [
                             {
@@ -1468,7 +1419,6 @@ class CmdbClient(object):
                                     "create_time": "2019-07-09T13:06:54.417+08:00",
                                     "bk_biz_id": 2,
                                     "protocol": "1",
-                                    "bk_supplier_account": "0",
                                     "bk_start_param_regex": "org.apache.zookeeper.server.quorum.QuorumPeerMain",
                                 },
                                 "relation": {
@@ -1477,7 +1427,6 @@ class CmdbClient(object):
                                     "service_instance_id": 11,
                                     "process_template_id": 30,
                                     "bk_host_id": 1,
-                                    "bk_supplier_account": "0",
                                 },
                             }
                         ],
@@ -1493,7 +1442,6 @@ class CmdbClient(object):
                         "modifier": "cc_system",
                         "create_time": "2019-07-09T13:06:54.421+08:00",
                         "last_time": "2019-07-09T13:06:54.421+08:00",
-                        "bk_supplier_account": "0",
                         "service_category_id": 10,
                         "process_instances": [
                             {
@@ -1509,7 +1457,6 @@ class CmdbClient(object):
                                     "create_time": "2019-07-09T13:06:54.424+08:00",
                                     "bk_biz_id": 2,
                                     "protocol": "1",
-                                    "bk_supplier_account": "0",
                                     "bk_start_param_regex": "org.apache.zookeeper.server.quorum.QuorumPeerMain",
                                 },
                                 "relation": {
@@ -1518,7 +1465,6 @@ class CmdbClient(object):
                                     "service_instance_id": 12,
                                     "process_template_id": 30,
                                     "bk_host_id": 2,
-                                    "bk_supplier_account": "0",
                                 },
                             }
                         ],
@@ -1534,7 +1480,6 @@ class CmdbClient(object):
                         "modifier": "cc_system",
                         "create_time": "2019-07-09T13:06:54.428+08:00",
                         "last_time": "2019-07-09T13:06:54.428+08:00",
-                        "bk_supplier_account": "0",
                         "service_category_id": 10,
                         "process_instances": [
                             {
@@ -1550,7 +1495,6 @@ class CmdbClient(object):
                                     "create_time": "2019-07-09T13:06:54.433+08:00",
                                     "bk_biz_id": 2,
                                     "protocol": "1",
-                                    "bk_supplier_account": "0",
                                     "bk_start_param_regex": "org.apache.zookeeper.server.quorum.QuorumPeerMain",
                                 },
                                 "relation": {
@@ -1559,7 +1503,6 @@ class CmdbClient(object):
                                     "service_instance_id": 13,
                                     "process_template_id": 30,
                                     "bk_host_id": 3,
-                                    "bk_supplier_account": "0",
                                 },
                             }
                         ],
@@ -1575,7 +1518,6 @@ class CmdbClient(object):
                         "modifier": "cc_system",
                         "create_time": "2019-07-09T13:06:54.459+08:00",
                         "last_time": "2019-07-09T13:06:54.459+08:00",
-                        "bk_supplier_account": "0",
                         "service_category_id": 10,
                         "process_instances": [
                             {
@@ -1591,7 +1533,6 @@ class CmdbClient(object):
                                     "create_time": "2019-07-09T13:06:54.462+08:00",
                                     "bk_biz_id": 2,
                                     "protocol": "1",
-                                    "bk_supplier_account": "0",
                                 },
                                 "relation": {
                                     "metadata": {"label": {"bk_biz_id": "2"}},
@@ -1599,7 +1540,6 @@ class CmdbClient(object):
                                     "service_instance_id": 14,
                                     "process_template_id": 31,
                                     "bk_host_id": 1,
-                                    "bk_supplier_account": "0",
                                 },
                             }
                         ],
@@ -1615,7 +1555,6 @@ class CmdbClient(object):
                         "modifier": "cc_system",
                         "create_time": "2019-07-09T13:06:54.574+08:00",
                         "last_time": "2019-07-09T13:06:54.574+08:00",
-                        "bk_supplier_account": "0",
                         "service_category_id": 10,
                         "process_instances": [
                             {
@@ -1631,7 +1570,6 @@ class CmdbClient(object):
                                     "create_time": "2019-07-09T13:06:54.576+08:00",
                                     "bk_biz_id": 2,
                                     "protocol": "1",
-                                    "bk_supplier_account": "0",
                                     "bk_start_param_regex": "rabbitmq",
                                 },
                                 "relation": {
@@ -1640,7 +1578,6 @@ class CmdbClient(object):
                                     "service_instance_id": 15,
                                     "process_template_id": 44,
                                     "bk_host_id": 3,
-                                    "bk_supplier_account": "0",
                                 },
                             }
                         ],
@@ -1656,7 +1593,6 @@ class CmdbClient(object):
                         "modifier": "cc_system",
                         "create_time": "2019-07-09T13:06:54.636+08:00",
                         "last_time": "2019-07-09T13:06:54.636+08:00",
-                        "bk_supplier_account": "0",
                         "service_category_id": 10,
                         "process_instances": [
                             {
@@ -1686,7 +1622,6 @@ class CmdbClient(object):
                                     "timeout": 0,
                                     "protocol": "1",
                                     "description": "",
-                                    "bk_supplier_account": "0",
                                 },
                                 "relation": {
                                     "metadata": {"label": {"bk_biz_id": "2"}},
@@ -1694,7 +1629,6 @@ class CmdbClient(object):
                                     "service_instance_id": 16,
                                     "process_template_id": 46,
                                     "bk_host_id": 3,
-                                    "bk_supplier_account": "0",
                                 },
                             }
                         ],
@@ -1710,7 +1644,6 @@ class CmdbClient(object):
                         "modifier": "cc_system",
                         "create_time": "2019-07-09T13:06:54.672+08:00",
                         "last_time": "2019-07-09T13:06:54.672+08:00",
-                        "bk_supplier_account": "0",
                         "service_category_id": 10,
                         "process_instances": [
                             {
@@ -1740,7 +1673,6 @@ class CmdbClient(object):
                                     "timeout": 0,
                                     "protocol": "1",
                                     "description": "",
-                                    "bk_supplier_account": "0",
                                 },
                                 "relation": {
                                     "metadata": {"label": {"bk_biz_id": "2"}},
@@ -1748,7 +1680,6 @@ class CmdbClient(object):
                                     "service_instance_id": 17,
                                     "process_template_id": 47,
                                     "bk_host_id": 1,
-                                    "bk_supplier_account": "0",
                                 },
                             }
                         ],
@@ -1764,7 +1695,6 @@ class CmdbClient(object):
                         "modifier": "cc_system",
                         "create_time": "2019-07-09T13:06:54.727+08:00",
                         "last_time": "2019-07-09T13:06:54.727+08:00",
-                        "bk_supplier_account": "0",
                         "service_category_id": 10,
                         "process_instances": [
                             {
@@ -1780,7 +1710,6 @@ class CmdbClient(object):
                                     "create_time": "2019-07-09T13:06:54.73+08:00",
                                     "bk_biz_id": 2,
                                     "protocol": "1",
-                                    "bk_supplier_account": "0",
                                 },
                                 "relation": {
                                     "metadata": {"label": {"bk_biz_id": "2"}},
@@ -1788,7 +1717,6 @@ class CmdbClient(object):
                                     "service_instance_id": 18,
                                     "process_template_id": 49,
                                     "bk_host_id": 1,
-                                    "bk_supplier_account": "0",
                                 },
                             }
                         ],
@@ -1804,7 +1732,6 @@ class CmdbClient(object):
                         "modifier": "cc_system",
                         "create_time": "2019-07-09T13:06:54.771+08:00",
                         "last_time": "2019-07-09T13:06:54.771+08:00",
-                        "bk_supplier_account": "0",
                         "service_category_id": 10,
                         "process_instances": [
                             {
@@ -1834,7 +1761,6 @@ class CmdbClient(object):
                                     "timeout": 0,
                                     "protocol": "1",
                                     "description": "",
-                                    "bk_supplier_account": "0",
                                 },
                                 "relation": {
                                     "metadata": {"label": {"bk_biz_id": "2"}},
@@ -1842,7 +1768,6 @@ class CmdbClient(object):
                                     "service_instance_id": 19,
                                     "process_template_id": 50,
                                     "bk_host_id": 1,
-                                    "bk_supplier_account": "0",
                                 },
                             },
                             {
@@ -1858,7 +1783,6 @@ class CmdbClient(object):
                                     "create_time": "2019-07-09T13:06:54.778+08:00",
                                     "bk_biz_id": 2,
                                     "protocol": "",
-                                    "bk_supplier_account": "0",
                                 },
                                 "relation": {
                                     "metadata": {"label": {"bk_biz_id": "2"}},
@@ -1866,7 +1790,6 @@ class CmdbClient(object):
                                     "service_instance_id": 19,
                                     "process_template_id": 51,
                                     "bk_host_id": 1,
-                                    "bk_supplier_account": "0",
                                 },
                             },
                             {
@@ -1882,7 +1805,6 @@ class CmdbClient(object):
                                     "create_time": "2019-07-09T13:06:54.781+08:00",
                                     "bk_biz_id": 2,
                                     "protocol": "",
-                                    "bk_supplier_account": "0",
                                 },
                                 "relation": {
                                     "metadata": {"label": {"bk_biz_id": "2"}},
@@ -1890,7 +1812,6 @@ class CmdbClient(object):
                                     "service_instance_id": 19,
                                     "process_template_id": 52,
                                     "bk_host_id": 1,
-                                    "bk_supplier_account": "0",
                                 },
                             },
                             {
@@ -1906,7 +1827,6 @@ class CmdbClient(object):
                                     "create_time": "2019-07-09T13:06:54.785+08:00",
                                     "bk_biz_id": 2,
                                     "protocol": "1",
-                                    "bk_supplier_account": "0",
                                 },
                                 "relation": {
                                     "metadata": {"label": {"bk_biz_id": "2"}},
@@ -1914,7 +1834,6 @@ class CmdbClient(object):
                                     "service_instance_id": 19,
                                     "process_template_id": 53,
                                     "bk_host_id": 1,
-                                    "bk_supplier_account": "0",
                                 },
                             },
                         ],
@@ -1930,7 +1849,6 @@ class CmdbClient(object):
                         "modifier": "cc_system",
                         "create_time": "2019-07-09T13:06:54.808+08:00",
                         "last_time": "2019-07-09T13:06:54.808+08:00",
-                        "bk_supplier_account": "0",
                         "service_category_id": 10,
                         "process_instances": [
                             {
@@ -1960,7 +1878,6 @@ class CmdbClient(object):
                                     "timeout": 0,
                                     "protocol": "1",
                                     "description": "",
-                                    "bk_supplier_account": "0",
                                 },
                                 "relation": {
                                     "metadata": {"label": {"bk_biz_id": "2"}},
@@ -1968,7 +1885,6 @@ class CmdbClient(object):
                                     "service_instance_id": 20,
                                     "process_template_id": 54,
                                     "bk_host_id": 3,
-                                    "bk_supplier_account": "0",
                                 },
                             }
                         ],
@@ -1984,7 +1900,6 @@ class CmdbClient(object):
                         "modifier": "cc_system",
                         "create_time": "2019-07-09T13:06:54.833+08:00",
                         "last_time": "2019-07-09T13:06:54.833+08:00",
-                        "bk_supplier_account": "0",
                         "service_category_id": 10,
                         "process_instances": [
                             {
@@ -2014,7 +1929,6 @@ class CmdbClient(object):
                                     "timeout": 0,
                                     "protocol": "1",
                                     "description": "",
-                                    "bk_supplier_account": "0",
                                 },
                                 "relation": {
                                     "metadata": {"label": {"bk_biz_id": "2"}},
@@ -2022,7 +1936,6 @@ class CmdbClient(object):
                                     "service_instance_id": 21,
                                     "process_template_id": 55,
                                     "bk_host_id": 3,
-                                    "bk_supplier_account": "0",
                                 },
                             }
                         ],
@@ -2038,7 +1951,6 @@ class CmdbClient(object):
                         "modifier": "cc_system",
                         "create_time": "2019-07-09T13:06:54.868+08:00",
                         "last_time": "2019-07-09T13:06:54.868+08:00",
-                        "bk_supplier_account": "0",
                         "service_category_id": 10,
                         "process_instances": [
                             {
@@ -2068,7 +1980,6 @@ class CmdbClient(object):
                                     "timeout": 0,
                                     "protocol": "1",
                                     "description": "",
-                                    "bk_supplier_account": "0",
                                 },
                                 "relation": {
                                     "metadata": {"label": {"bk_biz_id": "2"}},
@@ -2076,7 +1987,6 @@ class CmdbClient(object):
                                     "service_instance_id": 22,
                                     "process_template_id": 56,
                                     "bk_host_id": 3,
-                                    "bk_supplier_account": "0",
                                 },
                             }
                         ],
@@ -2092,7 +2002,6 @@ class CmdbClient(object):
                         "modifier": "cc_system",
                         "create_time": "2019-07-09T13:06:54.9+08:00",
                         "last_time": "2019-07-09T13:06:54.9+08:00",
-                        "bk_supplier_account": "0",
                         "service_category_id": 10,
                         "process_instances": [
                             {
@@ -2122,7 +2031,6 @@ class CmdbClient(object):
                                     "timeout": 0,
                                     "protocol": "1",
                                     "description": "",
-                                    "bk_supplier_account": "0",
                                 },
                                 "relation": {
                                     "metadata": {"label": {"bk_biz_id": "2"}},
@@ -2130,7 +2038,6 @@ class CmdbClient(object):
                                     "service_instance_id": 23,
                                     "process_template_id": 57,
                                     "bk_host_id": 3,
-                                    "bk_supplier_account": "0",
                                 },
                             }
                         ],
@@ -2146,7 +2053,6 @@ class CmdbClient(object):
                         "modifier": "cc_system",
                         "create_time": "2019-07-09T13:06:54.932+08:00",
                         "last_time": "2019-07-09T13:06:54.932+08:00",
-                        "bk_supplier_account": "0",
                         "service_category_id": 10,
                         "process_instances": [
                             {
@@ -2176,7 +2082,6 @@ class CmdbClient(object):
                                     "timeout": 0,
                                     "protocol": "1",
                                     "description": "",
-                                    "bk_supplier_account": "0",
                                 },
                                 "relation": {
                                     "metadata": {"label": {"bk_biz_id": "2"}},
@@ -2184,7 +2089,6 @@ class CmdbClient(object):
                                     "service_instance_id": 24,
                                     "process_template_id": 58,
                                     "bk_host_id": 1,
-                                    "bk_supplier_account": "0",
                                 },
                             }
                         ],
@@ -2200,7 +2104,6 @@ class CmdbClient(object):
                         "modifier": "cc_system",
                         "create_time": "2019-07-09T13:06:54.968+08:00",
                         "last_time": "2019-07-09T13:06:54.968+08:00",
-                        "bk_supplier_account": "0",
                         "service_category_id": 10,
                         "process_instances": [
                             {
@@ -2230,7 +2133,6 @@ class CmdbClient(object):
                                     "timeout": 0,
                                     "protocol": "1",
                                     "description": "",
-                                    "bk_supplier_account": "0",
                                 },
                                 "relation": {
                                     "metadata": {"label": {"bk_biz_id": "2"}},
@@ -2238,7 +2140,6 @@ class CmdbClient(object):
                                     "service_instance_id": 25,
                                     "process_template_id": 59,
                                     "bk_host_id": 3,
-                                    "bk_supplier_account": "0",
                                 },
                             }
                         ],
@@ -2254,7 +2155,6 @@ class CmdbClient(object):
                         "modifier": "cc_system",
                         "create_time": "2019-07-09T13:06:54.995+08:00",
                         "last_time": "2019-07-09T13:06:54.995+08:00",
-                        "bk_supplier_account": "0",
                         "service_category_id": 10,
                         "process_instances": [
                             {
@@ -2284,7 +2184,6 @@ class CmdbClient(object):
                                     "timeout": 0,
                                     "protocol": "1",
                                     "description": "",
-                                    "bk_supplier_account": "0",
                                 },
                                 "relation": {
                                     "metadata": {"label": {"bk_biz_id": "2"}},
@@ -2292,7 +2191,6 @@ class CmdbClient(object):
                                     "service_instance_id": 26,
                                     "process_template_id": 60,
                                     "bk_host_id": 1,
-                                    "bk_supplier_account": "0",
                                 },
                             }
                         ],
@@ -2308,7 +2206,6 @@ class CmdbClient(object):
                         "modifier": "cc_system",
                         "create_time": "2019-07-09T13:06:55.027+08:00",
                         "last_time": "2019-07-09T13:06:55.027+08:00",
-                        "bk_supplier_account": "0",
                         "service_category_id": 10,
                         "process_instances": [
                             {
@@ -2338,7 +2235,6 @@ class CmdbClient(object):
                                     "timeout": 0,
                                     "protocol": "1",
                                     "description": "",
-                                    "bk_supplier_account": "0",
                                 },
                                 "relation": {
                                     "metadata": {"label": {"bk_biz_id": "2"}},
@@ -2346,7 +2242,6 @@ class CmdbClient(object):
                                     "service_instance_id": 27,
                                     "process_template_id": 61,
                                     "bk_host_id": 1,
-                                    "bk_supplier_account": "0",
                                 },
                             }
                         ],
@@ -2362,7 +2257,6 @@ class CmdbClient(object):
                         "modifier": "cc_system",
                         "create_time": "2019-07-09T13:06:55.082+08:00",
                         "last_time": "2019-07-09T13:06:55.082+08:00",
-                        "bk_supplier_account": "0",
                         "service_category_id": 10,
                         "process_instances": [
                             {
@@ -2378,7 +2272,6 @@ class CmdbClient(object):
                                     "create_time": "2019-07-09T13:06:55.085+08:00",
                                     "bk_biz_id": 2,
                                     "protocol": "1",
-                                    "bk_supplier_account": "0",
                                 },
                                 "relation": {
                                     "metadata": {"label": {"bk_biz_id": "2"}},
@@ -2386,7 +2279,6 @@ class CmdbClient(object):
                                     "service_instance_id": 28,
                                     "process_template_id": 63,
                                     "bk_host_id": 1,
-                                    "bk_supplier_account": "0",
                                 },
                             },
                             {
@@ -2402,7 +2294,6 @@ class CmdbClient(object):
                                     "create_time": "2019-07-09T13:06:55.089+08:00",
                                     "bk_biz_id": 2,
                                     "protocol": "1",
-                                    "bk_supplier_account": "0",
                                 },
                                 "relation": {
                                     "metadata": {"label": {"bk_biz_id": "2"}},
@@ -2410,7 +2301,6 @@ class CmdbClient(object):
                                     "service_instance_id": 28,
                                     "process_template_id": 64,
                                     "bk_host_id": 1,
-                                    "bk_supplier_account": "0",
                                 },
                             },
                         ],
@@ -2426,7 +2316,6 @@ class CmdbClient(object):
                         "modifier": "cc_system",
                         "create_time": "2019-07-09T13:06:55.117+08:00",
                         "last_time": "2019-07-09T13:06:55.117+08:00",
-                        "bk_supplier_account": "0",
                         "service_category_id": 10,
                         "process_instances": [
                             {
@@ -2456,7 +2345,6 @@ class CmdbClient(object):
                                     "timeout": 0,
                                     "protocol": "1",
                                     "description": "",
-                                    "bk_supplier_account": "0",
                                 },
                                 "relation": {
                                     "metadata": {"label": {"bk_biz_id": "2"}},
@@ -2464,7 +2352,6 @@ class CmdbClient(object):
                                     "service_instance_id": 29,
                                     "process_template_id": 65,
                                     "bk_host_id": 3,
-                                    "bk_supplier_account": "0",
                                 },
                             }
                         ],
@@ -2480,7 +2367,6 @@ class CmdbClient(object):
                         "modifier": "cc_system",
                         "create_time": "2019-07-09T13:06:55.148+08:00",
                         "last_time": "2019-07-09T13:06:55.148+08:00",
-                        "bk_supplier_account": "0",
                         "service_category_id": 10,
                         "process_instances": [
                             {
@@ -2496,7 +2382,6 @@ class CmdbClient(object):
                                     "create_time": "2019-07-09T13:06:55.152+08:00",
                                     "bk_biz_id": 2,
                                     "protocol": "",
-                                    "bk_supplier_account": "0",
                                 },
                                 "relation": {
                                     "metadata": {"label": {"bk_biz_id": "2"}},
@@ -2504,7 +2389,6 @@ class CmdbClient(object):
                                     "service_instance_id": 30,
                                     "process_template_id": 66,
                                     "bk_host_id": 1,
-                                    "bk_supplier_account": "0",
                                 },
                             }
                         ],
@@ -2520,7 +2404,6 @@ class CmdbClient(object):
                         "modifier": "cc_system",
                         "create_time": "2019-07-09T13:06:55.238+08:00",
                         "last_time": "2019-07-09T13:06:55.238+08:00",
-                        "bk_supplier_account": "0",
                         "service_category_id": 10,
                         "process_instances": [
                             {
@@ -2536,7 +2419,6 @@ class CmdbClient(object):
                                     "create_time": "2019-07-09T13:06:55.241+08:00",
                                     "bk_biz_id": 2,
                                     "protocol": "1",
-                                    "bk_supplier_account": "0",
                                 },
                                 "relation": {
                                     "metadata": {"label": {"bk_biz_id": "2"}},
@@ -2544,7 +2426,6 @@ class CmdbClient(object):
                                     "service_instance_id": 31,
                                     "process_template_id": 73,
                                     "bk_host_id": 1,
-                                    "bk_supplier_account": "0",
                                 },
                             }
                         ],
@@ -2560,7 +2441,6 @@ class CmdbClient(object):
                         "modifier": "cc_system",
                         "create_time": "2019-07-09T13:06:55.246+08:00",
                         "last_time": "2019-07-09T13:06:55.246+08:00",
-                        "bk_supplier_account": "0",
                         "service_category_id": 10,
                         "process_instances": [
                             {
@@ -2576,7 +2456,6 @@ class CmdbClient(object):
                                     "create_time": "2019-07-09T13:06:55.249+08:00",
                                     "bk_biz_id": 2,
                                     "protocol": "1",
-                                    "bk_supplier_account": "0",
                                 },
                                 "relation": {
                                     "metadata": {"label": {"bk_biz_id": "2"}},
@@ -2584,7 +2463,6 @@ class CmdbClient(object):
                                     "service_instance_id": 32,
                                     "process_template_id": 73,
                                     "bk_host_id": 2,
-                                    "bk_supplier_account": "0",
                                 },
                             }
                         ],
@@ -2600,7 +2478,6 @@ class CmdbClient(object):
                         "modifier": "cc_system",
                         "create_time": "2019-07-09T13:06:55.254+08:00",
                         "last_time": "2019-07-09T13:06:55.254+08:00",
-                        "bk_supplier_account": "0",
                         "service_category_id": 10,
                         "process_instances": [
                             {
@@ -2616,7 +2493,6 @@ class CmdbClient(object):
                                     "create_time": "2019-07-09T13:06:55.257+08:00",
                                     "bk_biz_id": 2,
                                     "protocol": "1",
-                                    "bk_supplier_account": "0",
                                 },
                                 "relation": {
                                     "metadata": {"label": {"bk_biz_id": "2"}},
@@ -2624,7 +2500,6 @@ class CmdbClient(object):
                                     "service_instance_id": 33,
                                     "process_template_id": 73,
                                     "bk_host_id": 3,
-                                    "bk_supplier_account": "0",
                                 },
                             }
                         ],
@@ -2640,7 +2515,6 @@ class CmdbClient(object):
                         "modifier": "cc_system",
                         "create_time": "2019-07-09T13:06:55.281+08:00",
                         "last_time": "2019-07-09T13:06:55.281+08:00",
-                        "bk_supplier_account": "0",
                         "service_category_id": 10,
                         "process_instances": [
                             {
@@ -2656,7 +2530,6 @@ class CmdbClient(object):
                                     "create_time": "2019-07-09T13:06:55.284+08:00",
                                     "bk_biz_id": 2,
                                     "protocol": "1",
-                                    "bk_supplier_account": "0",
                                     "bk_start_param_regex": "paas-esb",
                                 },
                                 "relation": {
@@ -2665,7 +2538,6 @@ class CmdbClient(object):
                                     "service_instance_id": 34,
                                     "process_template_id": 74,
                                     "bk_host_id": 1,
-                                    "bk_supplier_account": "0",
                                 },
                             }
                         ],
@@ -2681,7 +2553,6 @@ class CmdbClient(object):
                         "modifier": "cc_system",
                         "create_time": "2019-07-09T13:06:55.313+08:00",
                         "last_time": "2019-07-09T13:06:55.313+08:00",
-                        "bk_supplier_account": "0",
                         "service_category_id": 10,
                         "process_instances": [
                             {
@@ -2711,7 +2582,6 @@ class CmdbClient(object):
                                     "timeout": 0,
                                     "protocol": "1",
                                     "description": "",
-                                    "bk_supplier_account": "0",
                                 },
                                 "relation": {
                                     "metadata": {"label": {"bk_biz_id": "2"}},
@@ -2719,7 +2589,6 @@ class CmdbClient(object):
                                     "service_instance_id": 35,
                                     "process_template_id": 75,
                                     "bk_host_id": 3,
-                                    "bk_supplier_account": "0",
                                 },
                             }
                         ],
@@ -2735,7 +2604,6 @@ class CmdbClient(object):
                         "modifier": "cc_system",
                         "create_time": "2019-07-09T13:06:55.572+08:00",
                         "last_time": "2019-07-09T13:06:55.572+08:00",
-                        "bk_supplier_account": "0",
                         "service_category_id": 10,
                         "process_instances": [
                             {
@@ -2765,7 +2633,6 @@ class CmdbClient(object):
                                     "timeout": 0,
                                     "protocol": "1",
                                     "description": "",
-                                    "bk_supplier_account": "0",
                                 },
                                 "relation": {
                                     "metadata": {"label": {"bk_biz_id": "2"}},
@@ -2773,7 +2640,6 @@ class CmdbClient(object):
                                     "service_instance_id": 36,
                                     "process_template_id": 95,
                                     "bk_host_id": 3,
-                                    "bk_supplier_account": "0",
                                 },
                             }
                         ],
@@ -2789,7 +2655,6 @@ class CmdbClient(object):
                         "modifier": "cc_system",
                         "create_time": "2019-07-09T13:06:55.604+08:00",
                         "last_time": "2019-07-09T13:06:55.604+08:00",
-                        "bk_supplier_account": "0",
                         "service_category_id": 10,
                         "process_instances": [
                             {
@@ -2819,7 +2684,6 @@ class CmdbClient(object):
                                     "timeout": 0,
                                     "protocol": "1",
                                     "description": "",
-                                    "bk_supplier_account": "0",
                                 },
                                 "relation": {
                                     "metadata": {"label": {"bk_biz_id": "2"}},
@@ -2827,7 +2691,6 @@ class CmdbClient(object):
                                     "service_instance_id": 37,
                                     "process_template_id": 96,
                                     "bk_host_id": 1,
-                                    "bk_supplier_account": "0",
                                 },
                             }
                         ],
@@ -2843,7 +2706,6 @@ class CmdbClient(object):
                         "modifier": "cc_system",
                         "create_time": "2019-07-09T13:06:55.635+08:00",
                         "last_time": "2019-07-09T13:06:55.635+08:00",
-                        "bk_supplier_account": "0",
                         "service_category_id": 10,
                         "process_instances": [
                             {
@@ -2873,7 +2735,6 @@ class CmdbClient(object):
                                     "timeout": 0,
                                     "protocol": "1",
                                     "description": "",
-                                    "bk_supplier_account": "0",
                                 },
                                 "relation": {
                                     "metadata": {"label": {"bk_biz_id": "2"}},
@@ -2881,7 +2742,6 @@ class CmdbClient(object):
                                     "service_instance_id": 38,
                                     "process_template_id": 97,
                                     "bk_host_id": 1,
-                                    "bk_supplier_account": "0",
                                 },
                             }
                         ],
@@ -2897,7 +2757,6 @@ class CmdbClient(object):
                         "modifier": "cc_system",
                         "create_time": "2019-07-09T13:06:55.667+08:00",
                         "last_time": "2019-07-09T13:06:55.667+08:00",
-                        "bk_supplier_account": "0",
                         "service_category_id": 10,
                         "process_instances": [
                             {
@@ -2927,7 +2786,6 @@ class CmdbClient(object):
                                     "timeout": 0,
                                     "protocol": "1",
                                     "description": "",
-                                    "bk_supplier_account": "0",
                                 },
                                 "relation": {
                                     "metadata": {"label": {"bk_biz_id": "2"}},
@@ -2935,7 +2793,6 @@ class CmdbClient(object):
                                     "service_instance_id": 39,
                                     "process_template_id": 98,
                                     "bk_host_id": 3,
-                                    "bk_supplier_account": "0",
                                 },
                             }
                         ],
@@ -2951,7 +2808,6 @@ class CmdbClient(object):
                         "modifier": "cc_system",
                         "create_time": "2019-07-09T13:06:55.725+08:00",
                         "last_time": "2019-07-09T13:06:55.725+08:00",
-                        "bk_supplier_account": "0",
                         "service_category_id": 10,
                         "process_instances": [
                             {
@@ -2967,7 +2823,6 @@ class CmdbClient(object):
                                     "create_time": "2019-07-09T13:06:55.728+08:00",
                                     "bk_biz_id": 2,
                                     "protocol": "1",
-                                    "bk_supplier_account": "0",
                                 },
                                 "relation": {
                                     "metadata": {"label": {"bk_biz_id": "2"}},
@@ -2975,7 +2830,6 @@ class CmdbClient(object):
                                     "service_instance_id": 40,
                                     "process_template_id": 100,
                                     "bk_host_id": 1,
-                                    "bk_supplier_account": "0",
                                 },
                             }
                         ],
@@ -2991,7 +2845,6 @@ class CmdbClient(object):
                         "modifier": "cc_system",
                         "create_time": "2019-07-09T13:06:55.733+08:00",
                         "last_time": "2019-07-09T13:06:55.733+08:00",
-                        "bk_supplier_account": "0",
                         "service_category_id": 10,
                         "process_instances": [
                             {
@@ -3007,7 +2860,6 @@ class CmdbClient(object):
                                     "create_time": "2019-07-09T13:06:55.736+08:00",
                                     "bk_biz_id": 2,
                                     "protocol": "1",
-                                    "bk_supplier_account": "0",
                                 },
                                 "relation": {
                                     "metadata": {"label": {"bk_biz_id": "2"}},
@@ -3015,7 +2867,6 @@ class CmdbClient(object):
                                     "service_instance_id": 41,
                                     "process_template_id": 100,
                                     "bk_host_id": 2,
-                                    "bk_supplier_account": "0",
                                 },
                             }
                         ],
@@ -3031,7 +2882,6 @@ class CmdbClient(object):
                         "modifier": "cc_system",
                         "create_time": "2019-07-09T13:06:55.741+08:00",
                         "last_time": "2019-07-09T13:06:55.741+08:00",
-                        "bk_supplier_account": "0",
                         "service_category_id": 10,
                         "process_instances": [
                             {
@@ -3047,7 +2897,6 @@ class CmdbClient(object):
                                     "create_time": "2019-07-09T13:06:55.745+08:00",
                                     "bk_biz_id": 2,
                                     "protocol": "1",
-                                    "bk_supplier_account": "0",
                                 },
                                 "relation": {
                                     "metadata": {"label": {"bk_biz_id": "2"}},
@@ -3055,7 +2904,6 @@ class CmdbClient(object):
                                     "service_instance_id": 42,
                                     "process_template_id": 100,
                                     "bk_host_id": 3,
-                                    "bk_supplier_account": "0",
                                 },
                             }
                         ],
@@ -3072,7 +2920,6 @@ class CmdbClient(object):
                         "modifier": "admin",
                         "create_time": "2019-07-18T10:58:44.679+08:00",
                         "last_time": "2019-07-18T10:58:44.679+08:00",
-                        "bk_supplier_account": "0",
                         "service_category_id": 10,
                         "process_instances": [
                             {
@@ -3102,7 +2949,6 @@ class CmdbClient(object):
                                     "timeout": 0,
                                     "protocol": "1",
                                     "description": "",
-                                    "bk_supplier_account": "0",
                                     "bk_start_param_regex": "org.elasticsearch.bootstrap.Elasticsearch",
                                 },
                                 "relation": {
@@ -3111,7 +2957,6 @@ class CmdbClient(object):
                                     "service_instance_id": 106,
                                     "process_template_id": 10,
                                     "bk_host_id": 1,
-                                    "bk_supplier_account": "0",
                                 },
                             }
                         ],
@@ -3127,7 +2972,6 @@ class CmdbClient(object):
                         "modifier": "admin",
                         "create_time": "2019-07-18T11:00:14.189+08:00",
                         "last_time": "2019-07-18T11:00:14.189+08:00",
-                        "bk_supplier_account": "0",
                         "service_category_id": 10,
                         "process_instances": [
                             {
@@ -3153,7 +2997,6 @@ class CmdbClient(object):
                                     "user": "",
                                     "protocol": "1",
                                     "description": "",
-                                    "bk_supplier_account": "0",
                                     "bk_start_param_regex": "",
                                 },
                                 "relation": {
@@ -3162,7 +3005,6 @@ class CmdbClient(object):
                                     "service_instance_id": 107,
                                     "process_template_id": 0,
                                     "bk_host_id": 1,
-                                    "bk_supplier_account": "",
                                 },
                             }
                         ],
@@ -3178,7 +3020,6 @@ class CmdbClient(object):
                         "modifier": "admin",
                         "create_time": "2019-07-18T11:00:33.404+08:00",
                         "last_time": "2019-07-18T11:00:33.404+08:00",
-                        "bk_supplier_account": "0",
                         "service_category_id": 10,
                         "process_instances": [
                             {
@@ -3204,7 +3045,6 @@ class CmdbClient(object):
                                     "user": "",
                                     "protocol": "1",
                                     "description": "",
-                                    "bk_supplier_account": "0",
                                     "bk_start_param_regex": "",
                                 },
                                 "relation": {
@@ -3213,7 +3053,6 @@ class CmdbClient(object):
                                     "service_instance_id": 108,
                                     "process_template_id": 0,
                                     "bk_host_id": 1,
-                                    "bk_supplier_account": "",
                                 },
                             }
                         ],
@@ -3230,7 +3069,6 @@ class CmdbClient(object):
                         "modifier": "admin",
                         "create_time": "2019-08-02T12:35:31.223+08:00",
                         "last_time": "2019-08-02T12:35:31.223+08:00",
-                        "bk_supplier_account": "0",
                         "service_category_id": 10,
                         "process_instances": [
                             {
@@ -3256,7 +3094,6 @@ class CmdbClient(object):
                                     "user": "",
                                     "protocol": "1",
                                     "description": "",
-                                    "bk_supplier_account": "0",
                                     "bk_start_param_regex": "",
                                 },
                                 "relation": {
@@ -3265,7 +3102,6 @@ class CmdbClient(object):
                                     "service_instance_id": 109,
                                     "process_template_id": 73,
                                     "bk_host_id": 1022,
-                                    "bk_supplier_account": "0",
                                 },
                             }
                         ],
@@ -3282,7 +3118,6 @@ class CmdbClient(object):
                         "modifier": "admin",
                         "create_time": "2019-08-02T12:35:35.26+08:00",
                         "last_time": "2019-08-02T12:35:35.26+08:00",
-                        "bk_supplier_account": "0",
                         "service_category_id": 10,
                         "process_instances": [
                             {
@@ -3308,7 +3143,6 @@ class CmdbClient(object):
                                     "user": "",
                                     "protocol": "1",
                                     "description": "",
-                                    "bk_supplier_account": "0",
                                     "bk_start_param_regex": "",
                                 },
                                 "relation": {
@@ -3317,7 +3151,6 @@ class CmdbClient(object):
                                     "service_instance_id": 110,
                                     "process_template_id": 73,
                                     "bk_host_id": 1023,
-                                    "bk_supplier_account": "0",
                                 },
                             }
                         ],

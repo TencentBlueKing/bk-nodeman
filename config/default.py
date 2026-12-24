@@ -151,8 +151,6 @@ if "test" in sys.argv:
 else:
     IN_TEST = False
 
-# 供应商账户，默认为0，内部为tencent
-DEFAULT_SUPPLIER_ACCOUNT = os.getenv("DEFAULT_SUPPLIER_ACCOUNT", "0")
 # 云区域ID，默认为0
 DEFAULT_CLOUD_ID = os.getenv("DEFAULT_CLOUD_ID", 0)
 # 蓝鲸业务集ID

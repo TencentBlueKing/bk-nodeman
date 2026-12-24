@@ -103,7 +103,6 @@ INSTANCE_INFO = {
     "host_node_type": const.NodeType.AGENT,
     "bk_host_innerip": TEST_IP,
     "bk_host_outerip": "",
-    "bk_supplier_account": "0",
     "peer_exchange_switch_for_agent": 0,
     "enable_compression": False,
 }
@@ -158,7 +157,6 @@ SUBSCRIPTION_PARAMS = {
             "ip": INSTANCE_INFO["bk_host_innerip"],
             "bk_cloud_id": const.DEFAULT_CLOUD,
             "instance_info": INSTANCE_INFO,
-            "bk_supplier_account": "0",
         }
     ],
     "creator": DEFAULT_CREATOR,
@@ -174,7 +172,6 @@ SUBSCRIPTION_TASK_PARAMS = {
                 "ip": INSTANCE_INFO["bk_host_innerip"],
                 "bk_cloud_id": const.DEFAULT_CLOUD,
                 "instance_info": INSTANCE_INFO,
-                "bk_supplier_account": "0",
             }
         ],
         "node_type": DEFAULT_NODE_TYPE,

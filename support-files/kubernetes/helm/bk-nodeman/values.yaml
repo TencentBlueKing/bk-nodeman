@@ -338,8 +338,6 @@ config:
   ##
   ## 资源池 ID
   bkCmdbResourcePoolBizId: 1
-  ## 企业账户
-  defaultSupplierAccount: "0"
 
   ## 蓝鲸作业平台
   ##

@@ -455,8 +455,7 @@ def find_host_biz_relations(bk_host_ids: List[int]) -> List[Dict]:
           "bk_biz_id": 3,
           "bk_host_id": 3,
           "bk_module_id": 59,
-          "bk_set_id": 11,
-          "bk_supplier_account": "0"
+          "bk_set_id": 11
         }
     ]
     """

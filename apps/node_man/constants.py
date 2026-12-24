@@ -719,7 +719,6 @@ CC_HOST_FIELDS = [
     "bk_province_name",
     "bk_state",
     "bk_state_name",
-    "bk_supplier_account",
     "bk_cpu_architecture",
     "dept_name",
     "bk_cpu",

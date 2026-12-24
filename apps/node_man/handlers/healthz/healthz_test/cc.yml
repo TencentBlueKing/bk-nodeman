@@ -11,4 +11,3 @@ get_biz_internal_module:
     dependencies: []
     args:
         bk_biz_id: 1
-        bk_supplier_account: 0
