@@ -11,7 +11,15 @@ from django.db import connection, transaction
 
 APP_LABEL = "node_man"
 
+# Legacy (release_2.4.12) node_man migrations after 0084. Most are unknown to the
+# current branch; 0087_update_ap_regionid_cityid shares its name with the current
+# chain (different parent), and 0086_add_agent_config_plugin_ipc_and_alarm_event_data_id
+# shares its name with the current branch's 0088 (which depends on 0087). While the
+# current chain's 0086_bizeventdataidmap is not applied, these two names can only
+# belong to the legacy chain and must be deleted before re-applying the current
+# chain, otherwise Django's check_consistent_history rejects the fake migrate for 0087.
 OLD_MIGRATIONS = [
+    "0084_auto_20240930_1658",
     "0085_alter_subscription_node_type",
     "0086_add_agent_config_plugin_ipc_and_alarm_event_data_id",
     "0087_update_ap_regionid_cityid",
@@ -32,6 +40,8 @@ TENANT_ID_TABLES = [
     "node_man_processstatus",
     "node_man_subscription",
 ]
+
+SMOOTH_MIGRATE_LOCK = "bk_nodeman_smooth_migrate_node_man"
 
 
 class Command(BaseCommand):
@@ -84,6 +94,18 @@ class Command(BaseCommand):
         skip_backup = options["skip_backup"]
         force_agent_config_fake = options["force_agent_config_fake"]
 
+        # Serialize concurrent migrate/repair runs on the same database.
+        # GET_LOCK is connection-scoped, so it must be released on the same
+        # connection in the finally block below.
+        if not dry_run:
+            self._acquire_lock()
+        try:
+            self._repair(dry_run=dry_run, skip_backup=skip_backup, force_agent_config_fake=force_agent_config_fake)
+        finally:
+            if not dry_run:
+                self._release_lock()
+
+    def _repair(self, dry_run: bool, skip_backup: bool, force_agent_config_fake: bool):
         if not self._table_exists("django_migrations"):
             self.stdout.write(
                 self.style.SUCCESS(
@@ -116,8 +138,6 @@ class Command(BaseCommand):
         if dry_run:
             self.stdout.write(self.style.WARNING("Dry-run mode: no database changes will be made."))
 
-
-
         applied = self._get_applied_migrations()
         current_chain = [
             BASELINE_MIGRATION,
@@ -136,19 +156,27 @@ class Command(BaseCommand):
             return
 
         legacy_applied = [name for name in OLD_MIGRATIONS if name in applied]
-        if legacy_applied:
+        # Once the current chain's 0086 is applied, shared names (0087 and
+        # 0088/legacy-0086) belong to the current chain and must be kept.
+        shared_names = {REGION_DATA_MIGRATION, AGENT_CONFIG_MIGRATION}
+        records_to_delete = (
+            [name for name in OLD_MIGRATIONS if name in applied]
+            if DDL_TARGET_MIGRATION not in applied
+            else [name for name in OLD_MIGRATIONS if name in applied and name not in shared_names]
+        )
+        if records_to_delete:
             if not skip_backup and not dry_run:
                 backup_table = self._backup_django_migrations()
                 self.stdout.write(self.style.SUCCESS(f"Backed up django_migrations to {backup_table}."))
 
             if not dry_run:
                 with transaction.atomic(using="default"):
-                    deleted = self._delete_migration_records(legacy_applied)
+                    deleted = self._delete_migration_records(records_to_delete)
                 self.stdout.write(self.style.SUCCESS(f"Deleted legacy migration records: {deleted}"))
             else:
-                self.stdout.write(f"Would delete legacy migration records: {legacy_applied}")
+                self.stdout.write(f"Would delete legacy migration records: {records_to_delete}")
         else:
-            self.stdout.write("No legacy node_man migration history found.")
+            self.stdout.write("No legacy node_man migration records to delete.")
 
         # Fake all current migrations up to baseline so current graph can be loaded cleanly.
         self._run_migrate_until_applied(
@@ -195,8 +223,6 @@ class Command(BaseCommand):
             )
         )
 
-
-
     def _get_applied_migrations(self) -> set[str]:
         with connection.cursor() as cursor:
             cursor.execute(
@@ -223,6 +249,52 @@ class Command(BaseCommand):
             )
             return cursor.fetchone() is not None
 
+    def _index_name(self, table_name: str, column_name: str) -> str:
+        """Use Django's own naming rule so manual DDL matches AddField(db_index=True)."""
+        return connection.schema_editor()._create_index_name(table_name, [column_name])
+
+    def _index_exists(self, table_name: str, index_name: str) -> bool:
+        with connection.cursor() as cursor:
+            cursor.execute(
+                "SELECT 1 FROM information_schema.statistics "
+                "WHERE table_schema = DATABASE() AND table_name = %s AND index_name = %s LIMIT 1",
+                [table_name, index_name],
+            )
+            return cursor.fetchone() is not None
+
+    def _tenant_id_column_matches(self, table_name: str) -> bool:
+        with connection.cursor() as cursor:
+            cursor.execute(
+                "SELECT DATA_TYPE, CHARACTER_MAXIMUM_LENGTH, IS_NULLABLE, COLUMN_DEFAULT "
+                "FROM information_schema.columns "
+                "WHERE table_schema = DATABASE() AND table_name = %s AND column_name = 'tenant_id'",
+                [table_name],
+            )
+            row = cursor.fetchone()
+        return bool(
+            row
+            and row[0] == "varchar"
+            and row[1] == 64
+            and row[2] == "YES"
+            and row[3] == "default"
+            and self._index_exists(table_name, self._index_name(table_name, "tenant_id"))
+        )
+
+    def _acquire_lock(self):
+        with connection.cursor() as cursor:
+            cursor.execute("SELECT GET_LOCK(%s, 30)", [SMOOTH_MIGRATE_LOCK])
+            acquired = cursor.fetchone()[0]
+        if acquired != 1:
+            raise CommandError(f"Could not acquire migration lock {SMOOTH_MIGRATE_LOCK}; another migrate is running.")
+
+    def _release_lock(self):
+        try:
+            with connection.cursor() as cursor:
+                cursor.execute("SELECT RELEASE_LOCK(%s)", [SMOOTH_MIGRATE_LOCK])
+        except Exception:
+            # Never mask the original exception from the repair itself.
+            pass
+
     def _repair_tenant_id_migration(self, dry_run: bool):
         applied = self._get_applied_migrations()
         if TENANT_ID_MIGRATION in applied:
@@ -230,6 +302,12 @@ class Command(BaseCommand):
             return
 
         existing_tables = [table for table in TENANT_ID_TABLES if self._column_exists(table, "tenant_id")]
+        mismatched = [table for table in existing_tables if not self._tenant_id_column_matches(table)]
+        if mismatched:
+            raise CommandError(
+                f"tenant_id columns/indexes on {mismatched} do not match {TENANT_ID_MIGRATION}. "
+                "Please repair them manually before running smooth migration."
+            )
         missing_tables = [table for table in TENANT_ID_TABLES if table not in existing_tables]
         self.stdout.write(f"Tables with tenant_id: {existing_tables}")
         self.stdout.write(f"Tables missing tenant_id: {missing_tables}")
@@ -248,7 +326,7 @@ class Command(BaseCommand):
             with transaction.atomic(using="default"):
                 with connection.cursor() as cursor:
                     for table_name in missing_tables:
-                        index_name = f"{table_name}_tenant_id_7c1e3b_idx"
+                        index_name = self._index_name(table_name, "tenant_id")
                         cursor.execute(
                             f"ALTER TABLE `{table_name}` "
                             f"ADD COLUMN `tenant_id` varchar(64) NULL DEFAULT 'default', "
@@ -262,10 +340,11 @@ class Command(BaseCommand):
         self._run_migrate_until_applied(target=TENANT_ID_MIGRATION, fake=False, dry_run=dry_run)
 
     def _backup_django_migrations(self) -> str:
-        suffix = datetime.datetime.now().strftime("%Y%m%d%H%M%S")
+        suffix = datetime.datetime.now().strftime("%Y%m%d%H%M%S%f")
         backup_table = f"django_migrations_bak_{suffix}"
         with connection.cursor() as cursor:
-            cursor.execute(f"CREATE TABLE {backup_table} AS SELECT * FROM django_migrations")
+            cursor.execute(f"CREATE TABLE `{backup_table}` LIKE `django_migrations`")
+            cursor.execute(f"INSERT INTO `{backup_table}` SELECT * FROM `django_migrations`")
         return backup_table
 
     def _delete_migration_records(self, names: list[str]) -> int:

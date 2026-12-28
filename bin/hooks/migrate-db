@@ -1,4 +1,6 @@
 #!/bin/bash
+python manage.py smooth_migrate_node_man
+export BK_NODEMAN_SKIP_SMOOTH_MIGRATE=1
 python manage.py createcachetable django_cache
 python manage.py migrate iam_migration
 python manage.py migrate

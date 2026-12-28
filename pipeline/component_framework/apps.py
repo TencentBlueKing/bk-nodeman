@@ -23,7 +23,7 @@ from pipeline.utils.register import autodiscover_collections
 logger = logging.getLogger("root")
 
 DJANGO_MANAGE_CMD = "manage.py"
-INIT_PASS_TRIGGER = {"migrate"}
+INIT_PASS_TRIGGER = {"migrate", "smooth_migrate_node_man"}
 
 
 class ComponentFrameworkConfig(AppConfig):

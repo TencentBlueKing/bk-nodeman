@@ -679,9 +679,8 @@ start_by_rclocal () {
         else
             start_by_binary "${module}"
         fi
+        add_startup_to_boot "${module}"
     done
-
-    add_startup_to_boot "${module}"
     return
 }
 
