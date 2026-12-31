@@ -27,20 +27,20 @@ appVersion: "2.2.32"
 dependencies:
 - name: common
   version: 1.x.x
-  repository: https://charts.bitnami.com/bitnami
+  repository: https://raw.githubusercontent.com/bitnami/charts/archive-full-index/bitnami
 - name: mysql
   version: 9.x.x
-  repository: https://charts.bitnami.com/bitnami
+  repository: https://raw.githubusercontent.com/bitnami/charts/archive-full-index/bitnami
   condition: mysql.enabled
 - name: redis
   version: 16.x.x
-  repository: https://charts.bitnami.com/bitnami
+  repository: https://raw.githubusercontent.com/bitnami/charts/archive-full-index/bitnami
   condition: redis.enabled
 - name: rabbitmq
   version: 11.x.x
-  repository: https://charts.bitnami.com/bitnami
+  repository: https://raw.githubusercontent.com/bitnami/charts/archive-full-index/bitnami
   condition: rabbitmq.enabled
 - name: nginx-ingress-controller
   version: 9.x.x
-  repository: https://charts.bitnami.com/bitnami
+  repository: https://raw.githubusercontent.com/bitnami/charts/archive-full-index/bitnami
   condition: nginx-ingress-controller.enabled
