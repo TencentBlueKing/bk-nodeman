@@ -30,6 +30,7 @@ from apps.node_man.models import (
     Packages,
     ProcControl,
     ProcessStatus,
+    validate_pkg_name,
 )
 from apps.node_man.serializers import base
 
@@ -89,7 +90,7 @@ class ProcessPackageSerializer(serializers.ModelSerializer):
     插件更新包信息表
     """
 
-    pkg_name = serializers.CharField(required=False, max_length=128)
+    pkg_name = serializers.CharField(required=False, max_length=128, validators=[validate_pkg_name])
     version = serializers.CharField(required=False, max_length=128)
     module = serializers.CharField(required=False, max_length=32)
     project = serializers.CharField(required=False, max_length=128)

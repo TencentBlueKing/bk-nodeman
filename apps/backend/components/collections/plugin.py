@@ -596,6 +596,7 @@ class TransferPackageService(JobV3BaseService, PluginBaseService):
             subscription_instance = group_id_instance_map.get(process_status.group_id)
             host = host_id_obj_map.get(bk_host_id)
             package = self.get_package_by_process_status(process_status, common_data)
+            models.validate_pkg_name(package.pkg_name)
             agent_config = self.get_agent_config_by_process_status(process_status, common_data)
             os_type = host.os_type.lower() or constants.OsType.LINUX.lower()
             file_target_path = agent_config["temp_path"]
@@ -763,6 +764,7 @@ class InstallPackageService(PluginExecuteScriptService):
     ) -> str:
         agent_config = self.get_agent_config_by_process_status(process_status, common_data)
         package = self.get_package_by_process_status(process_status, common_data)
+        models.validate_pkg_name(package.pkg_name)
 
         policy_step_adapter = common_data.policy_step_adapter
         category = policy_step_adapter.plugin_desc.category
@@ -798,6 +800,7 @@ class UnInstallPackageService(PluginExecuteScriptService):
     def generate_script_params_by_process_status(self, process_status, common_data) -> str:
         agent_config = self.get_agent_config_by_process_status(process_status, common_data)
         package = self.get_package_by_process_status(process_status, common_data)
+        models.validate_pkg_name(package.pkg_name)
 
         policy_step_adapter = common_data.policy_step_adapter
         category = policy_step_adapter.plugin_desc.category
