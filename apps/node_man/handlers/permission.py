@@ -438,3 +438,19 @@ class SyncTaskPermission(permissions.BasePermission):
             CmdbHandler().check_biz_permission(bk_biz_scope, ActionEnum.AGENT_OPERATE.id)
 
         return True
+
+
+class NoGenericCalls(permissions.BasePermission):
+    """
+    禁止访问 ModelViewSet 自动生成、未做业务鉴权的通用增删改查接口；
+    仅允许视图显式声明的自定义 action，以及显式重写的 list 方法。
+    """
+
+    message = _("您没有该操作的权限")
+
+    def has_permission(self, request, view):
+        if view.action in ("create", "retrieve", "update", "partial_update", "destroy"):
+            return False
+        if view.action == "list" and "list" not in type(view).__dict__:
+            return False
+        return True

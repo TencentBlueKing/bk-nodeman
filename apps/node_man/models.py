@@ -14,6 +14,7 @@ import json
 import operator
 import os
 import random
+import re
 import shutil
 import subprocess
 import tarfile
@@ -1087,10 +1088,23 @@ class GsePluginDesc(models.Model):
         return packages
 
 
+def validate_pkg_name(value: str):
+    """校验插件包名，防止路径穿越及拼入主机脚本参数时引发命令注入"""
+    if (
+        not isinstance(value, str)
+        or not Packages.PKG_NAME_PATTERN.fullmatch(value)
+        or ".." in value
+    ):
+        raise ValidationError(_("插件包名不合法，仅允许字母、数字、点、下划线和连字符，且不能包含 '..'"))
+
+
 class Packages(models.Model):
     """
     插件更新包信息表
     """
+
+    # 插件包名会被直接拼入文件分发路径和主机脚本参数，限制为安全文件名字符集
+    PKG_NAME_PATTERN = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]*$")
 
     pkg_name = models.CharField(_("压缩包名"), max_length=128)
     version = models.CharField(_("版本号"), max_length=128)

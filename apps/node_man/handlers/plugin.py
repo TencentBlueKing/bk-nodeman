@@ -352,6 +352,7 @@ class PluginHandler(APIModel):
             # 不是跨页全选
             db_host_sql = Host.objects.filter(
                 bk_host_id__in=params["bk_host_id"],
+                bk_biz_id__in=user_biz.keys(),
                 node_type__in=[const.NodeType.AGENT, const.NodeType.PAGENT, const.NodeType.PROXY],
             ).values("bk_host_id", "bk_biz_id", "bk_cloud_id", "inner_ip", "node_type", "os_type")
 

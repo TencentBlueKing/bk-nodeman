@@ -361,6 +361,7 @@ def parse_package(
                 "description": yaml_config.get(locale_fields()["description"], ""),
             }
         )
+        models.validate_pkg_name(pkg_parse_info["pkg_name"])
 
         # 无法解析 project.control 成为 python 字典类型
         if not isinstance(yaml_config.get("control", {}), dict):

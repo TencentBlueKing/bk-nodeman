@@ -250,13 +250,22 @@ class ApiGatewayJWTUserInjectAppMiddleware(ApiGatewayJWTUserMiddleware):
 
 
 class ApiGatewayForceVerifyMiddleware(MiddlewareMixin):
-    def process_view(self, request, view_func, view_args, view_kwargs):
+    def process_request(self, request):
+        # blueapps 的 RequestProvider 仅根据 X-Bkapi-JWT 请求头是否存在来设置 is_bk_jwt，
+        # 未对 JWT 做验签，伪造请求头会绕过 LoginRequiredMiddleware 的登录校验。
+        # 此处以 apigw_manager 验签成功后注入的 request.jwt 为准，避免未验签的请求被当成 JWT 请求。
+        request.is_bk_jwt = lambda: bool(getattr(request, "jwt", None))
 
-        # 非后台场景下无需强制 JWT 校验
-        if (
-            not settings.BK_BACKEND_CONFIG
-            or get_type_env(key="BK_BACKEND_ALLOW_SKIP_JWT", default=False, _type=bool)
-            or settings.DEBUG
+    def process_view(self, request, view_func, view_args, view_kwargs):
+        has_jwt_header = bool(request.META.get("HTTP_X_BKAPI_JWT"))
+
+        # 非后台场景且未携带网关 JWT 请求头时无需强制 JWT 校验
+        if not (settings.BK_BACKEND_CONFIG or has_jwt_header):
+            return
+
+        # 仅后台场景允许通过环境变量或 DEBUG 跳过强制校验
+        if settings.BK_BACKEND_CONFIG and (
+            get_type_env(key="BK_BACKEND_ALLOW_SKIP_JWT", default=False, _type=bool) or settings.DEBUG
         ):
             return
 
@@ -264,7 +273,7 @@ class ApiGatewayForceVerifyMiddleware(MiddlewareMixin):
         if getattr(view_func, "login_exempt", False):
             return
 
-        # 后台接口需要强校验 JWT
+        # 后台接口及携带 X-Bkapi-JWT 请求头的接口需要强校验 JWT
         jwt_info = getattr(request, "jwt", None)
         if not jwt_info:
             return JsonResponse(

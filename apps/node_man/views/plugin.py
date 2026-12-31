@@ -15,6 +15,7 @@ from rest_framework.response import Response
 
 from apps.exceptions import ValidationError
 from apps.generic import ModelViewSet
+from apps.node_man.handlers.permission import NoGenericCalls
 from apps.node_man.handlers.plugin import PluginHandler
 from apps.node_man.models import GsePluginDesc, Host, Packages, ProcessStatus
 from apps.node_man.serializers import response
@@ -82,6 +83,7 @@ class GsePluginViewSet(ModelViewSet):
 
 class PluginViewSet(ModelViewSet):
     model = Host
+    permission_classes = (NoGenericCalls,)
 
     @swagger_auto_schema(
         operation_summary="查询插件列表",
@@ -177,6 +179,7 @@ class PluginViewSet(ModelViewSet):
 class PackagesViews(ModelViewSet):
     model = Packages
     serializer_class = ProcessPackageSerializer
+    permission_classes = (NoGenericCalls,)
 
     @swagger_auto_schema(
         operation_summary="查询进程包列表",

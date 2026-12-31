@@ -18,7 +18,9 @@ from rest_framework.response import Response
 from apps.core.ipchooser.tools.base import HostQueryHelper
 from apps.generic import ModelViewSet
 from apps.node_man import constants, models
+from apps.node_man.handlers.cmdb import CmdbHandler
 from apps.node_man.handlers.host_v2 import HostV2Handler
+from apps.node_man.handlers.permission import NoGenericCalls
 from apps.node_man.serializers import host_v2
 from apps.utils import concurrent
 
@@ -27,6 +29,7 @@ HOST_V2_VIEW_TAGS = ["host_v2"]
 
 class HostV2ViewSet(ModelViewSet):
     model = models.Host
+    permission_classes = (NoGenericCalls,)
 
     @swagger_auto_schema(
         operation_summary="查询主机列表",
@@ -142,6 +145,11 @@ class HostV2ViewSet(ModelViewSet):
         nodes = self.validated_data["nodes"]
         if not nodes:
             return Response([])
+
+        # 校验用户是否具备查询这些业务的权限
+        CmdbHandler().check_biz_permission(
+            [node["bk_biz_id"] for node in nodes], self.validated_data["action"]
+        )
 
         def _get_node_statistic_info_base(_node: Dict) -> Dict:
             """为了并发封装的一个原子函数，用于获取单节点主机统计信息"""
